@@ -79,6 +79,8 @@ curl -s http://127.0.0.1:8000/v1/obd/decode \
 
 For a real capture, see [First vehicle test](docs/VALIDATION.md) and the **explicitly opt-in Wi-Fi-only** tool `tools/collect_wifi.py`. With your generic blue ELM327 Bluetooth and iPhone, first verify that the adapter really speaks BLE; the Python TCP tool is not compatible with an ordinary Bluetooth Classic device or directly with an iPhone.
 
+For the Polo 2026 and the purchased adapter, see the [Portuguese first-test checklist](docs/PRIMEIRO_TESTE_PT.md).
+
 ## Working boundaries
 
 - Read-only command allowlist; the API has **no arbitrary ELM/CAN command endpoint** and no ECU write, erase, actuator, programming, security-access or SFD bypass paths.
