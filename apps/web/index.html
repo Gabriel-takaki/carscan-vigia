@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f6f6f3" />
+  <title>CarScan — Condição do veículo</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="wordmark" href="/" aria-label="CarScan — início"><span class="mark">C<span class="mark-dot">.</span></span><span>CARSCAN</span></a>
+    <div class="side-group"><div class="side-title">WORKSPACE</div><div class="side-link active"><span class="side-icon">▦</span> Visão geral</div></div>
+    <div class="side-spacer"></div>
+    <div class="side-bottom"><span class="tiny-square"></span> Research build <span class="version">0.2.0</span></div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar"><span>Vehicle Condition / Laboratório</span><span class="topright"><span class="online-dot"></span> Ambiente de teste</span></header>
+    <section class="heading">
+      <div><p class="eyebrow">MONITORAMENTO DE CONDIÇÃO</p><h1>Estado do veículo</h1><p class="subtitle">Sinais comparáveis. Evidências rastreáveis. Decisões responsáveis.</p></div>
+      <button class="button primary" id="seedButton">Carregar demonstração <span>＋</span></button>
+    </section>
+    <div class="disclaimer"><span class="disclaimer-marker">i</span><span id="dataNote">Modo demonstração. As leituras apresentadas são sintéticas e não correspondem a um veículo real.</span></div>
+    <section class="vehicle-row">
+      <div class="vehicle-title"><span class="vehicle-icon">⌁</span><div><div class="field-label">ATIVO</div><strong id="vehicleName">Volkswagen Polo · 2026</strong></div></div>
+      <label class="session-picker">SESSÃO <select id="sessionSelect"><option value="normal">Referência · demo</option><option value="degradacao">Tendência · demo</option><option value="falha">Falha simulada · demo</option></select></label>
+    </section>
+    <section class="stats" aria-label="Resumo da sessão">
+      <article class="stat"><span>CONDIÇÃO</span><div class="stat-value" id="statusText">Normal</div><div class="stat-foot" id="statusFoot">Nenhum achado nas regras avaliadas</div></article>
+      <article class="stat"><span>LEITURAS</span><div class="stat-value numeric" id="sampleCount">40</div><div class="stat-foot">Amostras da sessão</div></article>
+      <article class="stat"><span>ACHADOS</span><div class="stat-value numeric" id="issueCount">0</div><div class="stat-foot">Evidências identificadas</div></article>
+      <article class="stat"><span>ORIGEM</span><div class="stat-value" id="originText">Simulada</div><div class="stat-foot" id="originFoot">Sem conexão física</div></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel plot-panel">
+        <div class="panel-head"><div><div class="field-label">ANÁLISE DE SINAL</div><h2>Correção de combustível</h2></div><span class="submark">LTFT · %</span></div>
+        <div class="plot" id="chart" role="img" aria-label="Série temporal de correção de combustível"></div>
+        <div class="plot-bottom"><span>Início da sessão</span><span id="lastPoint">Última leitura: —</span></div>
+        <div class="plot-note">Parâmetros comparados em marcha lenta com motor aquecido. Limiares experimentais, sem validação por modelo.</div>
+      </article>
+      <article class="panel findings-panel"><div class="panel-head"><div><div class="field-label">AVALIAÇÃO</div><h2>Evidências</h2></div><span class="submark" id="ruleCount">0 regras ativadas</span></div><div id="findings"><div class="empty"><span class="empty-symbol">✓</span><strong>Sem alterações relevantes</strong><p>Nenhuma das regras demonstrativas identificou uma condição que requer inspeção.</p></div></div></article>
+    </section>
+    <section class="bottom-grid">
+      <article class="panel recent"><div class="panel-head"><div><div class="field-label">RASTREABILIDADE</div><h2>Últimas leituras</h2></div><button class="text-button" id="exportButton">Exportar dados ↗</button></div>
+        <div class="table-scroll"><table><thead><tr><th>HORÁRIO</th><th>RPM</th><th>TEMP.</th><th>LTFT</th><th>TENSÃO</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+      </article>
+      <article class="panel workflow"><div class="panel-head"><div><div class="field-label">CICLO DE MANUTENÇÃO</div><h2>Próxima ação</h2></div></div><p id="nextAction">Registre uma referência e repita a medição nas mesmas condições para observar mudanças.</p><button class="button outline" id="registerButton">Registrar inspeção <span>↗</span></button><div class="workflow-foot">Coleta → avaliação → inspeção → nova medição</div></article>
+    </section>
+    <footer><span>CARSCAN / VEHICLE CONDITION MONITORING</span><span>Pesquisa independente · Somente leitura · Dados demonstrativos quando indicado</span></footer>
+  </main>
+</div>
+<div class="modal-scrim" id="modal" hidden><form class="modal" id="inspectionForm"><div class="field-label">REGISTRO</div><h2>Registrar inspeção</h2><p>Cria um registro de acompanhamento. Não significa que um defeito foi confirmado.</p><label for="inspectionText">Observação</label><textarea id="inspectionText" maxlength="1000" placeholder="Ex.: verificar mangueiras de admissão em oficina" required></textarea><div class="modal-buttons"><button type="button" class="button outline" id="cancelButton">Cancelar</button><button type="submit" class="button primary">Salvar</button></div></form></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# First vehicle validation — repeatable acquisition protocol
+
+**Hardware identified:** blue generic Mini ELM327 advertised as Bluetooth/iPhone-compatible. Actual BLE compatibility and GATT service are **unverified**. The CarScan backend does not currently connect to iPhone Bluetooth adapters. First use the adapter's recommended iOS app, or Car Scanner ELM OBD2, to verify the connection and export readings; ensure app/device compatibility rather than assuming all ELM clones work on iOS.
+
+**Vehicle:** Volkswagen Polo 2026; engine, fuel, ECU and supported PIDs have not been established.
+
+## Baseline experiment
+
+1. Park safely in ventilated area and record vehicle, mileage, date, fuel and ambient temperature. Do not erase faults.
+2. Connect adapter with ignition on, confirm detected ECU, enumerate supported PIDs and note any unavailable channels.
+3. Warm engine as specified by the vehicle manual. At idle, register engine coolant temperature, RPM, LTFT/STFT when supported and A/C state.
+4. Record a 60-second OBD sequence and a 60-second audio file; keep the phone fixed and note microphone location. Record actual clock offset between systems if possible.
+5. Repeat under comparable conditions on at least two separate days and keep original files. Use samples with timestamps and UTC timezone.
+6. Import a normalized CSV with `tools/import_csv.py` into a new session and attach audio/vibration SHA256 metadata using `/v1/sessions/{id}/artifacts`.
+7. Compare two sessions using `/v1/vehicles/{id}/compare`. The software currently checks regime/A/C equality and enough valid idle readings; that **does not validate** acoustic equivalence, sensor reliability or equal operating load.
+
+## Result that would justify a technical demo
+
+- An original CSV plus acquisition metadata from a real connected device, with available/unavailable PIDs recorded.
+- A second acquisition on a different day; conditions documented, output reproducible.
+- A plot of LTFT and RPM with timestamps and nonfabricated metadata.
+- A documented false positive or signal artifact, not omitted from the case.
+- A clear statement of what the data cannot infer about mechanical wear.
+
+## No hardware in CI
+
+The automated suite validates decoding and API behavior with **synthetic examples**. The Wi-Fi TCP collector is only a local tool for a manually authorized, compatible ELM interface. It is not exercised on a live vehicle here. For production, add a deterministic adapter simulator to the test pipeline and prove behavior under malformed/noisy responses and link loss.

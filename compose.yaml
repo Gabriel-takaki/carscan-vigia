@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      CARSCAN_ENV: development
+      DATABASE_URL: sqlite:////srv/data/carscan.db
+    volumes:
+      - cars_can_data:/srv/data
+volumes:
+  cars_can_data:
