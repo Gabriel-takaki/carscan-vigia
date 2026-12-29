@@ -1,0 +1,128 @@
+.mon-view {
+  --mon-copy: #526965;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mon-view :is(h2, h3) {
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -.45px;
+  font-weight: 750;
+}
+.mon-view h3 { font-size: 16px }
+.mon-view p:not(.eyebrow), .mon-view dl {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mon-copy);
+}
+.mon-view small, .mon-source {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--mon-copy);
+}
+.mon-inline, .mon-tech summary, .mon-event, .mon-summary h2, .mon-service h2,
+.mon-level, .mon-link, .mon-confirm, .mon-evolution .mon-inline span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mon-inline, .mon-tech summary { justify-content: space-between }
+.mon-view .btn, .mon-view select { width: 100% }
+.mon-view :is(input, select), .mon-view>* { min-width: 0; max-width: 100% }
+.mon-view svg { flex-shrink: 0 }
+.mon-view summary { list-style: none; cursor: pointer }
+.mon-view summary::-webkit-details-marker { display: none }
+.mon-caret, .mon-forward { color: var(--teal) }
+.mon-view details[open]>summary .mon-caret { transform: rotate(180deg) }
+.mon-finding summary { display: grid; gap: 12px }
+.mon-finding p { margin-top: 9px }
+.mon-view .mon-advice {
+  font-weight: 650;
+  color: var(--ink);
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.mon-level {
+  font-size: 12px;
+  letter-spacing: .05px;
+  font-weight: 800;
+  gap: 6px;
+}
+.mon-source { text-align: end }
+.mon-info { color: var(--teal) }
+.mon-preventive { color: #365f95 }
+.mon-attention { color: #9b5808 }
+.mon-priority, .mon-view p.mon-error { color: #a12f36 }
+.mon-link {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  min-height: 40px;
+  justify-content: center;
+}
+.mon-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px }
+.mon-service .mon-actions .btn { padding-inline: 8px; min-width: 0 }
+.mon-service input[type=date] {
+  display: block;
+  width: 100%;
+  -webkit-appearance: none;
+}
+.mon-service .mon-confirm {
+  color: var(--teal);
+  font-weight: 650;
+  margin: 12px 2px 0;
+}
+.mon-empty { text-align: center }
+.mon-empty svg { color: var(--teal); margin: 6px 0 }
+.mon-empty p, .mon-summary p { margin-top: 8px }
+.mon-timeline h2 { padding-bottom: 6px }
+.mon-timeline>div+div { border-top: 1px solid var(--line) }
+.mon-timeline>div:last-child .mon-event { padding-bottom: 0 }
+.mon-event {
+  gap: 13px;
+  background: none;
+  text-align: left;
+  width: 100%;
+  color: var(--ink);
+  border: none;
+  padding: 16px 0;
+}
+.mon-mark {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  color: var(--teal);
+  background: var(--mint);
+  display: grid;
+  place-items: center;
+}
+.mon-mark-service { background: #eef2f6; color: #46688b }
+.mon-eventtext { display: grid; gap: 3px; flex: 1; min-width: 0 }
+.mon-eventtext strong { font-size: 15px; font-weight: 750 }
+.mon-eventtext span { color: var(--mon-copy); font-size: 13px }
+.mon-chart, .mon-evolution { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) }
+.mon-chart strong { color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -.6px }
+.mon-plot { width: 100%; display: block; color: var(--teal) }
+.mon-evolution .mon-inline span { color: var(--teal); font-size: 14px; font-weight: 700 }
+.mon-view .mon-summary { background: #e1f4ec; border-color: #cfe8de }
+.mon-summary h2 { margin-top: 16px; font-size: 20px }
+.mon-summary svg { color: var(--teal) }
+.mon-view .mon-watch { background: #fff6e9; border-color: #efdfc8 }
+.mon-view .mon-watch :is(svg, .eyebrow) { color: #935720 }
+.mon-view .mon-date { margin-top: 5px }
+.mon-view .mon-list { margin: 12px 0 20px }
+.mon-view .mon-list:last-child { margin-bottom: 0 }
+.mon-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mon-list div:last-child { border: none; padding-bottom: 0 }
+.mon-list dd { text-align: end; font-weight: 700; max-width: 56%; margin: 0; color: var(--ink) }
