@@ -21,6 +21,12 @@ npm run ios
 
 Se o Xcode indicar **iOS is not installed**, confira **Xcode → Settings → Components**, o espaço disponível e o suporte à versão do aparelho. `npm run ios:build` compila e confere um pacote ARM64 sem assinatura. A instalação exige a assinatura e o pareamento acima.
 
+### Renovar a instalação com a conta pessoal
+
+Com **Personal Team**, o perfil vale sete dias a partir da emissão. Para renovar, conecte o iPhone, abra `ios/App/App.xcodeproj`, selecione o aparelho e use **⌘R**. Se alterou o código da interface, execute `npm run ios` antes. Mantenha a mesma equipe e o mesmo identificador do app. Evite desinstalar o VIGIA para preservar a garagem local. [Limites da conta pessoal da Apple](https://developer.apple.com/help/account/basics/about-your-developer-account)
+
+O projeto aceita uma configuração opcional de assinatura para a compilação de desenvolvimento em `ios/signing.local.xcconfig`. O arquivo pode conter `DEVELOPMENT_TEAM = <identificador da equipe>` e fica fora do Git.
+
 ## Roteiro de cinco minutos sem adaptador
 
 | Faça o teste | Confira o resultado |

@@ -82,7 +82,7 @@ Se o **iPhone não encontrar o ELM**, confira a alimentação, a permissão de B
 
 ## O que foi validado nesta versão
 
-Passaram 20 testes da API, 26 testes de lógica móvel e 6 testes de interface em WebKit e Chromium. O pacote iOS ARM64 foi compilado e conferido sem assinatura. Ainda faltam instalação, reabertura no iPhone, câmera, leitura de placa e validação física do BLE com o Polo.
+Passaram 20 testes da API, 26 testes de lógica móvel e 6 testes de interface em WebKit e Chromium. O pacote iOS ARM64 assinado foi instalado em um iPhone 17 Pro. A validação de câmera, leitura de placa, reabertura com dados cadastrados e Bluetooth no Polo exige testes no aparelho e no veículo.
 
 No Mac, um ELM327 simulado entregou os seis sinais ao mesmo coletor usado com Wi-Fi. Um CSV de teste gerou 38 amostras e o relatório preservou o SHA-256 de um arquivo de áudio de teste. No Chrome, foram verificados os três cenários, a exportação JSON e o registro de inspeção. A compatibilidade do adaptador azul, os sinais que o Polo oferece e o áudio real do motor dependem da primeira coleta física.
 

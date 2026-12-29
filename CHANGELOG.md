@@ -4,7 +4,7 @@
 
 - Added the Capacitor iPhone POC, local garage, on-device plate recognition, guided onboarding and a five-chapter 3D tutorial.
 - Added read-only ELM327 BLE acquisition, separate demonstrations, service records, warnings and trend charts per vehicle.
-- Added WebKit and Chromium flows and an ARM64 bundle check. Installation and physical adapter validation are pending.
+- Added WebKit and Chromium flows and an ARM64 bundle check. Signed and installed the development build on an iPhone 17 Pro. Physical adapter validation is pending.
 
 ## 0.2.0 — 2026-12-25
 
