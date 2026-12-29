@@ -25,7 +25,7 @@ function demoSeries(scenario){
 }
 function fallbackReport(scenario){
   const samples=demoSeries(scenario);
-  const alert=scenario==='normal'?[]:[{rule_id:'LTFT-TREND',title:'Correção de combustível em elevação',severity:'attention',details:{early_pct:4,late_pct:scenario==='falha'?21.3:16.2,guidance:'Avaliar alimentação e admissão com uma oficina. Repetir coleta em condições equivalentes.',limitation:'Regra didática sem validação específica.'}}];
+  const alert=scenario==='normal'?[]:[{rule_id:'LTFT-TREND',title:'Correção de combustível em elevação',severity:'attention',details:{early_pct:samples[0].ltft_pct,late_pct:samples.at(-1).ltft_pct,guidance:'Avaliar alimentação e admissão com uma oficina. Repetir coleta em condições equivalentes.',limitation:'Regra didática sem validação específica.'}}];
   if(scenario==='falha') alert.push({rule_id:'DTC-P0171',title:'P0171 · Mistura pobre registrada',severity:'attention',details:{code:'P0171',guidance:'Consultar histórico, condições e freeze frame antes de substituir peças.',limitation:'DTC não identifica peça com defeito.'}});
   return {session:{name:{normal:'Referência',degradacao:'Tendência',falha:'Falha simulada'}[scenario],source:'synthetic',regime:'warm_idle'},vehicle:{make:'Volkswagen',model:'Polo',year:2026,label:'Polo · laboratório'},samples,dtcs:scenario==='falha'?[{code:'P0171',state:'stored'}]:[],analysis:{status:scenario==='normal'?'normal':'attention',findings:alert,quality:{total_samples:40,comparable_samples:40,provenance:'synthetic'},limitations:['Dados e limiares ilustrativos.']}};
 }
