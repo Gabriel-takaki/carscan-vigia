@@ -5,6 +5,7 @@ export interface Survey {
   oil?: 'recent' | 'sixToTwelve' | 'older' | 'unknown'
   review?: 'recent' | 'sixToTwelve' | 'older' | 'unknown'
   symptoms: string[]
+  noSymptoms?: boolean
 }
 
 export interface Vehicle {

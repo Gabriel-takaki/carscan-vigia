@@ -42,7 +42,7 @@ const poloManual = 'https://www.vw.com.br/idhub/content/dam/onehub_pkw/importers
 export function Onboarding({ vehicle, tutorialOnly, onProgress, onFinish }: OnboardingProps) {
   const [step, setStep] = useState(tutorialOnly ? tutorialStart : Math.max(0, vehicle.onboardingStep))
   const [survey, setSurvey] = useState(vehicle.survey)
-  const [none, setNone] = useState(false)
+  const none = !!survey.noSymptoms
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   const title = useRef<HTMLHeadingElement>(null)
@@ -86,18 +86,16 @@ export function Onboarding({ vehicle, tutorialOnly, onProgress, onFinish }: Onbo
 
   function skip() {
     if (step === 2) {
-      setNone(false)
-      void move(step + 1, { ...survey, symptoms: [] })
+      void move(step + 1, { ...survey, symptoms: [], noSymptoms: false })
     } else {
       void move(step + 1, { ...survey, [subject]: undefined })
     }
   }
 
   function toggleSymptom(name: string, clear: boolean) {
-    setNone(clear)
     const current = survey.symptoms
     const updated = current.includes(name) ? current.filter(s => s !== name) : [...current, name]
-    setSurvey({ ...survey, symptoms: clear ? [] : updated })
+    setSurvey({ ...survey, symptoms: clear ? [] : updated, noSymptoms: clear && !none })
   }
 
   return (

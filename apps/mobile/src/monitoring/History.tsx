@@ -1,10 +1,28 @@
 import { useState } from 'react'
-import { Activity, ChevronRight, Clock3, Droplet, Wrench } from 'lucide-react'
-import type { Session, TrackingProps } from '../types'
+import { Activity, ChevronDown, ChevronRight, Clock3, Droplet, Wrench } from 'lucide-react'
+import type { Session, Survey, TrackingProps } from '../types'
 import { displayDay, localDay, serviceNames } from './maintenance'
 import { checkupFindings, sessionsFor, sessionTime, statuses } from './analysis'
 import { CompareSessions } from './Trend'
 import { ServiceForm } from './ServiceForm'
+
+function SurveySummary({ survey }: { survey: Survey }) {
+  if (!survey.oil && !survey.review && !survey.symptoms.length && !survey.noSymptoms) return null
+  const periods = {
+    recent: 'Menos de 6 meses', sixToTwelve: 'De 6 meses a 1 ano',
+    older: 'Mais de 1 ano', unknown: 'Sem estimativa',
+  }
+  return <details className="card mon-tech">
+    <summary><h2>Respostas do guia</h2><ChevronDown className="mon-caret" size={19}/></summary>
+    <p>Estimativas de quando você respondeu. Atualize em Perfil.</p>
+    <dl className="mon-list">
+      {survey.oil && <div><dt>Troca de óleo</dt><dd>{periods[survey.oil]}</dd></div>}
+      {survey.review && <div><dt>Revisão</dt><dd>{periods[survey.review]}</dd></div>}
+    </dl>
+    {survey.noSymptoms && <p>Nenhum comportamento diferente relatado.</p>}
+    {!!survey.symptoms.length && <p>{survey.symptoms.join(' · ')}</p>}
+  </details>
+}
 
 function SessionItem({ session, count, onReport }: { session: Session; count: number; onReport: TrackingProps['onReport'] }) {
   return (
@@ -60,6 +78,7 @@ export function History(props: TrackingProps) {
     <div className="stack mon-view">
       <h1>{demo ? 'Demonstrações' : 'Histórico'}</h1>
       <ServiceForm {...props} key={vehicle.id} />
+      {!demo && <SurveySummary survey={vehicle.survey} />}
       {sessions.length > 1 && (
         <>
           <button className="btn secondary" aria-expanded={comparing} onClick={() => setComparing(!comparing)}>

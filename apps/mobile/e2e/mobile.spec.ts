@@ -86,6 +86,8 @@ test('guia, cenários isolados, comparação e serviço salvo após fechar', asy
   await reopened.goto('/')
   await expect(reopened.getByText('15.400 km')).toBeVisible()
   await driver(reopened).click('Histórico')
+  await reopened.getByText('Respostas do guia').click()
+  await expect(reopened.getByText('Barulhos incomuns')).toBeVisible()
   await expect(reopened.locator('main')).toContainText('Oficina de teste')
   await expect(reopened.locator('main')).not.toContainText('Falha simulada')
 })

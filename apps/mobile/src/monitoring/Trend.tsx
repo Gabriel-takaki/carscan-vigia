@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react'
 import type { Session } from '../types'
-import { compare, mean, number, sessionTime, signalKeys, signals, values, type Metric, type Signal } from './analysis'
+import { compare, mean, number, signalKeys, signals, values, type Metric, type Signal } from './analysis'
 
 function Curve({ points, metric }: { points: number[]; metric: Signal }) {
   const fillId = useId()
@@ -75,8 +75,10 @@ export function CompareSessions({ sessions }: { sessions: Session[] }) {
   const [before, after] = sessions.indexOf(left) < sessions.indexOf(right) ? [right, left] : [left, right]
   const { reason, metrics } = compare(before, after)
   const current = metrics.find(m => m.key === selected) ?? metrics[0]
-  const options = sessions.map((s, index) =>
-    <option value={s.id} key={s.id}>{sessions.length - index}. {s.name} · {sessionTime(s)}</option>)
+  const options = sessions.map((s, index) => {
+    const time = new Date(s.startedAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+    return <option value={s.id} key={s.id}>{sessions.length - index}. {time}{s.mode === 'demo' && ' · ' + s.name}</option>
+  })
   return (
     <section className="card mon-chart">
       <h2>Comparar check-ups</h2>
