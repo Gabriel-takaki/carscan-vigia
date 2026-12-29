@@ -1,0 +1,186 @@
+.guide {
+  max-width: 530px;
+  width: 100%;
+  margin-inline: auto;
+  color: var(--ink);
+}
+
+.guide-label, .guide-segments, .guide-actions, .guide-controls, .guide-choice {
+  display: flex;
+  align-items: center;
+}
+
+.guide-label {
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.guide-segments {
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.guide-segments span {
+  flex: 1;
+  border-radius: 3px;
+  height: 4px;
+  background: var(--line);
+}
+
+.guide-segments .is-filled { background: var(--teal); }
+.guide-head { display: grid; gap: 9px; }
+.guide h1 { outline: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.guide-head p, .guide-invitation p { font-size: 14px; line-height: 1.5; }
+
+.guide-icon, .guide-scan, .guide-tick {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.guide-icon, .guide-scan {
+  background: var(--mint);
+  color: var(--teal);
+}
+
+.guide-icon { width: 45px; height: 45px; margin-bottom: 6px; }
+.guide-options { display: grid; gap: 9px; }
+
+.guide-choice {
+  gap: 11px;
+  text-align: left;
+  min-height: 52px;
+  padding: 13px 15px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.guide-choice > svg { color: var(--teal); flex: none; }
+.guide-choice[aria-pressed="true"] { background: #eaf8f2; border-color: var(--teal); }
+
+.guide-tick {
+  flex: none;
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #afbfba;
+}
+
+.guide-square { border-radius: 6px; }
+.guide-choice[aria-pressed="true"] .guide-tick {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.guide-actions { margin-top: 4px; gap: 10px; }
+.guide-actions .primary { flex: 1; }
+.guide-actions .secondary { flex: 0 0 50px; width: 50px; padding: 0; }
+.guide-skip {
+  color: var(--teal);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  border: 0;
+  min-height: 44px;
+  margin-top: -10px;
+}
+
+.guide-invitation {
+  padding: clamp(24px, 10vh, 95px) 0 20px;
+  text-align: center;
+  display: grid;
+  gap: 15px;
+  overflow-wrap: anywhere;
+}
+
+.guide-scan {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 22px;
+  box-shadow: 0 0 0 13px #e9f3ef;
+}
+
+.guide-player {
+  background: #0e2027;
+  border-radius: 20px;
+  overflow: hidden;
+  color: white;
+}
+
+.guide-screen {
+  position: relative;
+  aspect-ratio: 8 / 5;
+  background: radial-gradient(ellipse at 60% 28%, #456164, #192f35 62%, #0e2027 100%);
+}
+
+.guide-screen img, .guide-screen canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.guide-controls { gap: 7px; padding: 0 8px 1px 4px; }
+.guide-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 48px;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  background: transparent;
+  padding: 0 9px;
+  border: none;
+}
+
+.guide-controls progress {
+  flex: 1;
+  width: 0;
+  height: 4px;
+  appearance: none;
+  color: #77e1c2;
+  background: #425b60;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.guide-controls progress::-webkit-progress-bar { background: #425b60; }
+.guide-controls progress::-webkit-progress-value { background: #77e1c2; }
+.guide-controls progress::-moz-progress-bar { background: #77e1c2; }
+.guide-still { text-align: center; color: #daece9; font-size: 12px; padding: 10px 0; }
+.guide-caption { font-size: 15px; line-height: 1.55; }
+
+.guide-note {
+  padding: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #225851;
+  background: #e5f3ee;
+  border-radius: 15px;
+}
+
+.guide-note svg { flex: none; margin-top: 2px; }
+.guide-note a { color: var(--teal); font-weight: 750; text-decoration: underline; }
+
+@media (max-height: 760px) {
+  .guide.stack { gap: 12px; }
+  .guide-icon { display: none; }
+  .guide-options { gap: 6px; }
+  .guide-choice { min-height: 46px; padding-block: 11px; }
+}
