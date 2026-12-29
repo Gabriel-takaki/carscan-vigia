@@ -2,6 +2,18 @@ import Capacitor
 import Vision
 
 final class VigiaViewController: CAPBridgeViewController {
+    #if DEBUG && VIGIA_DEVICE_TEST
+    override func instanceDescriptor() -> InstanceDescriptor {
+        let descriptor = super.instanceDescriptor()
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("--vigia-device-test") {
+            descriptor.appLocation = descriptor.appLocation.appendingPathComponent("verification")
+            descriptor.appStartPath = args.contains("--reopen") ? "reopen.html" : "index.html"
+        }
+        return descriptor
+    }
+    #endif
+
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(PlateReader())
     }

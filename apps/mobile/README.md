@@ -80,7 +80,19 @@ npm run test:ui
 npm run ios:build
 ```
 
-O teste de interface abre a versão de produção em WebKit a 390 px e Chromium a 320 px. Ele cobre cadastro, foto, retomada, tutorial, demonstrações, avisos, histórico, troca de carro, persistência no navegador e recusa de BLE fora do app. O teste de compilação confere os recursos web dentro do pacote. A validação final de SQLite, câmera, OCR, vibração tátil, reprodução 3D e Bluetooth no iPhone exige repetir o roteiro no aparelho.
+O teste de interface abre a versão de produção em WebKit a 390 px e Chromium a 320 px. Ele cobre cadastro, foto, retomada, tutorial, demonstrações, avisos, histórico, troca de carro, persistência no navegador e recusa de BLE fora do app. O teste de compilação confere os recursos web dentro do pacote.
+
+### Teste automático no iPhone
+
+Em um iPhone 17 Pro, o [teste em duas etapas](e2e/ios/run.ts) passou com o SQLite local, a foto gerada, o reconhecimento de `ABC1234` pelo Vision e o tutorial 3D com pausa e repetição. Após reabrir o app, o teste conferiu a garagem, a manutenção e a comparação de dois check-ups simulados com 40 amostras cada. A câmera com uma placa física, a resposta tátil e a conexão ao veículo ainda precisam de verificação manual.
+
+Para repetir, use o iPhone já configurado para desenvolvimento. O teste usa a base separada `vigiatest`, sem consultar o adaptador ou abrir a câmera. Mantenha a mesma equipe e o mesmo identificador do app. Salve qualquer formulário em andamento antes de começar.
+
+1. Em `apps/mobile`, execute `npm run ios:sync` e depois `npm run ios:test:bundle`.
+2. No Xcode, no target **App**, acrescente `VIGIA_DEVICE_TEST` em **Build Settings → Active Compilation Conditions** apenas para **Debug**. Mantenha `DEBUG`.
+3. Em **Product → Scheme → Edit Scheme → Run → Arguments**, adicione `--vigia-device-test` aos argumentos de inicialização. Execute no iPhone com **⌘R**. Aguarde **Teste concluído · SQLite consistente**.
+4. Encerre a execução. Mantenha o primeiro argumento, acrescente `--reopen` em uma nova linha e execute novamente. Aguarde **Teste concluído · Registros de teste removidos**. Os relatórios ficam em `Library/Caches/vigia-check-create.json` e `Library/Caches/vigia-check-reopen.json` no contêiner do app. Confira os itens de OCR e WebGL nos relatórios, pois o teste também aceita preenchimento manual e ilustrações de contingência.
+5. Remova os dois argumentos e a condição `VIGIA_DEVICE_TEST`. Execute `npm run ios:sync` para retirar os recursos de teste e use **⌘R** para voltar à versão normal, sem desinstalar o app.
 
 <details>
 <summary>Origem da imagem de apresentação</summary>

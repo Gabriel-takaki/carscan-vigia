@@ -25,7 +25,7 @@ async function nativeRecords(): Promise<Records> {
   const { CapacitorSQLite, SQLiteConnection } = await import('@capacitor-community/sqlite')
   const connection = new SQLiteConnection(CapacitorSQLite)
   await connection.checkConnectionsConsistency()
-  const db = await connection.createConnection('vigia', false, 'no-encryption', 1, false)
+  const db = await connection.createConnection(garageDatabase, false, 'no-encryption', 1, false)
   await db.open()
   await db.execute('CREATE TABLE IF NOT EXISTS garage (key TEXT PRIMARY KEY, payload TEXT NOT NULL);')
   return {
@@ -85,6 +85,8 @@ export function applyChange(garage: Garage, change: Change): Garage {
   }
 }
 
+// The separate on-device test bundle never opens the driver's garage.
+export const garageDatabase = import.meta.env?.MODE === 'device-test' ? 'vigiatest' : 'vigia'
 let database: Promise<Records> | undefined
 function openDatabase() {
   return database ??= Capacitor.isNativePlatform() ? nativeRecords() : browserRecords()

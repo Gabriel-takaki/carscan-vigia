@@ -10,6 +10,7 @@
     "build": "npm run check && vite build",
     "test": "tsx --test src/*/*.test.ts",
     "test:ui": "npm run build && playwright test",
+    "ios:test:bundle": "vite build --config e2e/ios/vite.config.ts --mode device-test",
     "ios:sync": "npm run build && cap sync ios",
     "ios:build": "npm run ios:sync && sh scripts/ios-build.sh",
     "ios": "npm run ios:sync && cap open ios"

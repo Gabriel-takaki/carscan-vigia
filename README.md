@@ -82,7 +82,11 @@ Se o **iPhone não encontrar o ELM**, confira a alimentação, a permissão de B
 
 ## O que foi validado nesta versão
 
-Passaram 20 testes da API, 26 testes de lógica móvel e 6 testes de interface em WebKit e Chromium. O pacote iOS ARM64 assinado foi instalado em um iPhone 17 Pro. A validação de câmera, leitura de placa, reabertura com dados cadastrados e Bluetooth no Polo exige testes no aparelho e no veículo.
+Passaram 20 testes da API, 26 testes de lógica móvel e 6 testes de interface em WebKit e Chromium.
+
+Em um iPhone 17 Pro, o VIGIA cadastrou dois veículos fictícios, leu uma placa gerada para o teste com o Apple Vision e exibiu os cinco capítulos do tutorial 3D. Ao fechar e reabrir o app, o SQLite preservou a seleção do veículo, as respostas do guia e a manutenção. A foto voltou a aparecer. Foi possível comparar dois check-ups simulados sem levar o aviso P0171 para o histórico real. O [teste no iPhone](apps/mobile/README.md#teste-automático-no-iphone) usou uma base separada e removeu os registros fictícios ao terminar.
+
+Ainda falta testar a câmera com uma placa física e confirmar a comunicação por Bluetooth com o leitor e a central do Polo.
 
 No Mac, um ELM327 simulado entregou os seis sinais ao mesmo coletor usado com Wi-Fi. Um CSV de teste gerou 38 amostras e o relatório preservou o SHA-256 de um arquivo de áudio de teste. No Chrome, foram verificados os três cenários, a exportação JSON e o registro de inspeção. A compatibilidade do adaptador azul, os sinais que o Polo oferece e o áudio real do motor dependem da primeira coleta física.
 
