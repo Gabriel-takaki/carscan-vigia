@@ -16,8 +16,8 @@ export function VehiclePhoto({ photo }: { photo?: string }) {
     }).catch(() => setLoaded(undefined))
     return () => { active = false }
   }, [photo])
-  const url = loaded && loaded.key === photo ? loaded.url : '/vigia.webp'
-  return <img src={url} onError={() => setLoaded(undefined)} alt={url === '/vigia.webp' ? 'Ilustração de veículo' : 'Foto do veículo'} />
+  const url = loaded && loaded.key === photo ? loaded.url : './vigia.webp'
+  return <img src={url} onError={() => setLoaded(undefined)} alt={url === './vigia.webp' ? 'Ilustração de veículo' : 'Foto do veículo'} />
 }
 
 export function GarageList({ vehicles, selectedId, select, edit, add }: {

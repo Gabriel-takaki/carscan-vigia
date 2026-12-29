@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "preview:iphone": "node scripts/preview.mjs",
     "check": "tsc --noEmit",
     "build": "npm run check && vite build",
     "test": "tsx --test src/*/*.test.ts",

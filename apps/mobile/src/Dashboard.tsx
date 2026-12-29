@@ -19,7 +19,7 @@ export function Brand() {
 export function Welcome({ add }: { add: () => void }) {
   return <section className="welcome">
     <div className="intro-art">
-      <img alt="Automóvel prateado em uma garagem" src="/vigia.webp"/>
+      <img alt="Automóvel prateado em uma garagem" src="./vigia.webp"/>
       <Brand/>
     </div>
     <div className="intro-copy">
