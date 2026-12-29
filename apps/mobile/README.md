@@ -1,0 +1,88 @@
+# CarScan VIGIA para iPhone
+
+Cadastre o carro e faça a primeira demonstração sem conectar nada ao veículo. O aplicativo instalado funciona sem servidor. A garagem fica no iPhone. A confirmação da compatibilidade do Mini ELM327 azul com o Polo 2026 depende de um teste físico.
+
+## Instalar pelo Mac
+
+Use o Xcode com suporte ao iOS do aparelho, uma conta Apple e Node.js 22.12 ou mais recente. O projeto foi compilado com Node 24 e Xcode 26.2. Na primeira preparação, o Mac precisa de internet para baixar as dependências.
+
+1. Conecte o iPhone desbloqueado ao Mac pelo cabo e confirme a confiança no computador. No Xcode, confira se o aparelho aparece em **Window → Devices and Simulators**.
+2. Para executar uma versão de desenvolvimento, o iOS 16 ou superior exige o **Modo de Desenvolvedor**. Em **Ajustes → Privacidade e Segurança**, leia o aviso, ative o modo, reinicie e confirme no aparelho. A opção aparece após iniciar o pareamento. Esse modo reduz algumas proteções do iOS e pode ser desativado após os testes. [Instruções da Apple](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)
+3. Na raiz do projeto, execute os comandos abaixo. O último prepara o pacote e abre o Xcode.
+
+```sh
+cd apps/mobile
+npm ci
+npm run ios
+```
+
+4. No Xcode, selecione **App → TARGETS → App → Signing & Capabilities**. Habilite **Automatically manage signing** e escolha seu **Team**. Se necessário, adicione sua conta em **Xcode → Settings → Accounts**. Se o identificador `com.carscan.vigia` já estiver em uso, escolha um identificador único e mantenha o mesmo nos próximos testes. [Guia de assinatura e execução da Apple](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices)
+5. Selecione o iPhone como destino e pressione **⌘R**. Se o iOS solicitar confiança no desenvolvedor, confira a identidade em **Ajustes → Geral → VPN e Gerenciamento de Dispositivo**. A tela de abertura deve mostrar **Adicionar veículo**.
+
+Se o Xcode indicar **iOS is not installed**, confira **Xcode → Settings → Components**, o espaço disponível e o suporte à versão do aparelho. `npm run ios:build` compila e confere um pacote ARM64 sem assinatura. A instalação exige a assinatura e o pareamento acima.
+
+## Roteiro de cinco minutos sem adaptador
+
+| Faça o teste | Confira o resultado |
+|---|---|
+| Toque em **Adicionar veículo**. Preencha os dados. Foto e placa são opcionais. | O guia abre após salvar. Em **Ler placa**, confira os caracteres antes de tocar em **Usar placa**. |
+| Responda às três perguntas ou toque em **Pular pergunta**. | Ao sair antes do fim e reabrir, **Continuar o guia inicial** retoma a etapa salva. |
+| Veja os cinco capítulos, pause e repita um trecho. | O guia apresenta o leitor, a tomada, o encaixe, a ignição e a conexão. Em **Perfil → Como instalar o OBD2**, é possível rever tudo. Sem WebGL, há ilustrações locais. |
+| Toque em **Fazer check-up → Demonstração → Falha simulada → Iniciar demonstração**. | O relatório identifica a simulação, exibe P0171 e mostra 40 amostras em **Detalhes técnicos**. |
+| Toque em **Ver demonstrações → Avisos**. Depois volte a **Início**. | P0171 aparece na simulação. A tela inicial ainda informa que o primeiro check-up está pendente. |
+| Execute **Referência** ou **Tendência** e abra **Ver demonstrações → Histórico → Comparar check-ups**. | O gráfico permite alternar os sinais. Referência tem valores estáveis. Tendência simula aumento da correção de combustível. |
+| Em **Avisos → Registrar manutenção**, salve uma troca de óleo. | Em **Início → Histórico**, confira serviço, data e quilometragem. As respostas do guia aparecem separadas dos serviços confirmados. |
+| Cadastre outro carro em **Garagem**, alterne entre eles, feche e reabra o app. | O app conserva a seleção. Cada veículo mantém seu histórico, suas fotos e suas simulações. |
+
+Para experimentar no Mac, use `npm run dev` e abra o endereço local exibido. Para testar no Safari do iPhone antes de assinar, execute `npm run preview:iphone` na pasta `apps/mobile` e escaneie o arquivo `preview-iphone.png` no Mac. Use a mesma rede Wi-Fi privada e mantenha o Mac acordado. O link HTTP dura 90 minutos ou até **Ctrl+C**. Use dados de teste. O endereço muda a cada execução e a garagem do navegador é independente. O Safari não acessa os módulos nativos de BLE, SQLite e leitura de placa.
+
+## Conectar e validar o OBD2
+
+**No Polo 2026 brasileiro, a Volkswagen orienta que a concessionária faça a leitura da tomada.** Leve o adaptador e o iPhone à concessionária. A tomada fica na região dos pés do motorista, próxima à caixa de fusíveis. [Manual brasileiro do Polo, página 238 do PDF](https://www.vw.com.br/idhub/content/dam/onehub_pkw/importers/br/literatura-de-bordo/manual-novo-polo/my26/26A_5B1_POL_66_Manual_de_instrucoes.pdf#page=238)
+
+1. Confirme se o leitor oferece **Bluetooth Low Energy (BLE)** compatível com iPhone e protocolo ELM327. Um nome Bluetooth ou a cor do adaptador não comprovam compatibilidade.
+2. Com o carro estacionado, freio de estacionamento acionado e ignição desligada, peça ao técnico para localizar a tomada de 16 pinos, alinhar o lado mais largo e encaixar sem forçar. Siga o manual do veículo. Caso seja necessário manter o motor funcionando, use uma área ao ar livre. Nunca acompanhe o teste dirigindo.
+3. Ligue a ignição conforme o manual. Feche outros apps que possam estar usando o leitor. Ative o Bluetooth no iPhone e abra **Check-up → Leitura OBD2**. Confirme o estacionamento e informe a condição do motor e do ar-condicionado.
+4. Toque em **Buscar adaptador BLE**, permita o Bluetooth e selecione apenas o seu leitor. O app verifica a identificação e aguarda a central. Encontrar o adaptador ainda não confirma comunicação com a central.
+5. Aguarde a coleta em primeiro plano. O alvo são **16 rodadas** de consultas. Compare a rotação com o painel em marcha lenta. Em **Detalhes técnicos**, confira valores, número de amostras e disponibilidade dos códigos. Ao terminar, o app encerra a conexão. O estado **OBD2 desconectado** é esperado depois do teste.
+6. Em caso de interrupção depois da primeira amostra, escolha se deseja salvar a leitura parcial. Se o carro indicar movimento, a coleta é interrompida. Confira o resultado em **Início → Histórico**.
+
+| Resultado | O que verificar |
+|---|---|
+| Nenhum leitor aparece | Alimentação, permissão em **Ajustes → Privacidade e Segurança → Bluetooth**, tipo BLE e conexão com outro app. Bluetooth clássico genérico e Wi-Fi ficam fora do fluxo BLE. |
+| Leitor aparece, mas a central não responde | Peça ao técnico para verificar ignição, perfil e suporte a ELM327. Anote o modelo e a mensagem. Não troque uma leitura ausente por uma simulação. |
+| Sinal ou código indisponível | A resposta pode estar ausente, incompleta ou fora dos formatos aceitos. **Indisponível** é diferente de **Nenhum registrado**. Um código anterior ainda sem nova consulta válida fica marcado como **não reavaliado**. |
+| Não há comparação | Repita com o mesmo carro, modo e ar-condicionado conhecido, em marcha lenta aquecida. São exigidas pelo menos 12 leituras válidas de rotação, temperatura e ambas as correções em cada sessão. |
+
+## O que está integrado
+
+- **No iPhone** a garagem usa SQLite local e as fotos ficam em arquivos do aplicativo. O app não sincroniza com outra instalação nem com a API. Remover o app pode apagar a garagem. A versão atual não tem exportação ou restauração da garagem móvel.
+- **Placa** usa Apple Vision localmente e permite digitação manual. A consulta pública exige também o serial do QR Code. A integração oficial requer autorização e contratação. Não contratamos esse serviço. O formulário aceita um provedor futuro por meio de `PlateLookup`. [Consulta pública da Senatran](https://www.gov.br/pt-br/servicos/consultar-online-os-dados-de-placa-veicular) e [catálogo oficial de APIs](https://www.gov.br/conecta/catalogo/apis/wsdenatran)
+- **Leitura real** tenta coletar RPM, velocidade, temperatura do líquido de arrefecimento, tensão da central, STFT e LTFT do banco 1 e códigos armazenados. O app usa uma lista fixa de comandos. Os comandos AT identificam e configuram o leitor. Só há consultas OBD2 dos modos 01 e 03. O app não apaga falhas, programa módulos ou aciona atuadores.
+- **Avisos** distinguem informações do motorista, manutenção, leituras reais e dados fictícios. Há quatro níveis de prioridade. As regras de variação de tensão, temperatura e ajustes de combustível são experimentais. Uma leitura sem avisos não certifica o estado do carro.
+- **Manutenção** usa os dados do serviço registrado. Para o Polo 2026, com uso normal, o limite considerado é 10.000 km ou 12 meses. No uso severo, 10.000 km ou 6 meses. Vale o primeiro limite alcançado. Para outros veículos, consulte o manual. [Plano de manutenção do Polo](https://www.vw.com.br/idhub/content/dam/onehub_pkw/importers/br/literatura-de-bordo/manual-novo-polo/my26/26A_5B1_POL_66_Manual_de_instrucoes.pdf#page=224)
+- **Áudio e vibração** ficam indisponíveis no check-up móvel. O [roteiro no Mac](../../docs/PRIMEIRO_TESTE_PT.md) ensina a vincular o registro de um arquivo externo à sessão de CSV. O aplicativo móvel ainda não captura nem analisa esses sinais.
+
+## Verificação técnica
+
+Na pasta `apps/mobile`, execute os testes e a compilação.
+
+```sh
+npm test
+npx playwright install webkit chromium
+npm run test:ui
+npm run ios:build
+```
+
+O teste de interface abre a versão de produção em WebKit a 390 px e Chromium a 320 px. Ele cobre cadastro, foto, retomada, tutorial, demonstrações, avisos, histórico, troca de carro, persistência no navegador e recusa de BLE fora do app. O teste de compilação confere os recursos web dentro do pacote. A validação final de SQLite, câmera, OCR, vibração tátil, reprodução 3D e Bluetooth no iPhone exige repetir o roteiro no aparelho.
+
+<details>
+<summary>Origem da imagem de apresentação</summary>
+
+A [ilustração de abertura](public/vigia.webp) foi criada com a ferramenta integrada ImageGen no modo de geração de imagem. O tutorial usa modelos e animações Three.js próprios.
+
+Prompt utilizado
+
+> Photorealistic editorial car photo for the first screen of a premium automotive iPhone app. Square image. A single beautiful contemporary unbranded metallic silver hot hatch, five-door, smoked glass, precise dark alloy wheels, thin illuminated crisp white LED daytime running lights. Parked, front three-quarter view with nose pointing to the left. Full car, front and rear visible, centered across the middle of the picture, occupies 82% of width. Dark, dramatic modern architectural garage in deep petrol green and charcoal, clean diagonal shaft of soft daylight from an overhead opening, teal reflections across the concrete floor. Refined cinematic automotive photography, realistic rubber and satin paint detail. Negative space above and below, subtle dark foreground. No people, letters, readable plates, logos, text, borders, overlays or graphic elements.
+
+</details>

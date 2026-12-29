@@ -2,15 +2,25 @@
 
 O CarScan acompanha o mesmo carro ao longo do tempo. Ele guarda leituras OBD2 por sessão, mostra mudanças e permite registrar o que a oficina inspecionou. **No Polo 2026, a primeira confirmação é ver a rotação do motor chegar da central ao iPhone.** Os sinais disponíveis dependem do carro e do adaptador. A coleta física com o Mini ELM327 azul ainda está pendente.
 
-[Experimentar o painel com dados fictícios](https://gabriel-takaki.github.io/carscan-vigia/) · [Importar a primeira coleta no Mac](docs/PRIMEIRO_TESTE_PT.md)
+[Instalar e testar o VIGIA no iPhone](apps/mobile/README.md) · [Experimentar o painel web com dados fictícios](https://gabriel-takaki.github.io/carscan-vigia/) · [Importar a primeira coleta no Mac](docs/PRIMEIRO_TESTE_PT.md)
+
+## Comece pelo iPhone
+
+1. No Mac, conecte o iPhone e siga o [guia de instalação pelo Xcode](apps/mobile/README.md#instalar-pelo-mac). Para uma prévia no Safari pela rede Wi-Fi privada, rode `npm run preview:iphone` na pasta `apps/mobile` após instalar as dependências e escaneie `preview-iphone.png`.
+2. Cadastre o carro, responda às perguntas opcionais e assista ao guia 3D. Em **Check-up → Demonstração → Falha simulada**, procure **P0171** no relatório. Confira **Ver demonstrações → Avisos**. A simulação fica separada da condição real do veículo.
+3. Para testar o adaptador com o técnico, siga [Conectar e validar o OBD2](apps/mobile/README.md#conectar-e-validar-o-obd2). O aplicativo instalado usa Bluetooth LE e guarda suas leituras no iPhone.
+
+O roteiro das seções 1 a 3 abaixo cobre o painel web, a coleta em CSV e a gravação de áudio externa no Mac. As bases do iPhone, do navegador e da API são independentes.
 
 ## O que já funciona
 
 | Recurso | O que você consegue fazer hoje |
 |---|---|
+| Garagem móvel | Cadastrar e alternar veículos, informar quilometragem, foto e placa, responder ao guia e registrar serviços. O app iOS tem leitura de placa com confirmação manual. |
+| Acompanhamento móvel | Ver avisos em quatro níveis, explorar gráficos por parâmetro, comparar check-ups compatíveis e acompanhar a manutenção. Cada veículo tem três cenários de demonstração. |
 | Seis sinais por sessão | Guardar rotação (RPM), velocidade (km/h), temperatura do líquido de arrefecimento (°C), correções de combustível de curto e longo prazo do banco 1 (STFT e LTFT, %) e tensão informada pela central (V). Cada amostra tem horário. |
 | Quatro leituras adicionais | A API também decodifica carga do motor, pressão absoluta do coletor, temperatura do ar de admissão e posição da borboleta se receber a resposta OBD2 correspondente. Esses quatro sinais ficam fora da série histórica atual. |
-| Coleta OBD2 | Importar um CSV no Mac ou usar o coletor de leitura direta com ELM327 **Wi-Fi/TCP** compatível. Para o adaptador **Bluetooth** do Polo, o caminho atual é um app de iPhone compatível que exporte CSV. |
+| Coleta OBD2 | O VIGIA para iPhone pode consultar um ELM327 **BLE** compatível em modo de leitura. No Mac, importe um CSV gerado por um app compatível ou use o coletor de leitura direta com ELM327 **Wi-Fi/TCP**. |
 | Códigos de falha (DTCs) | Decodificar respostas simples e completas do modo 03 e registrar códigos pela API como armazenados, pendentes ou permanentes. O coletor Wi-Fi só consulta os seis sinais da primeira linha. |
 | Áudio e vibração | Associar à sessão a descrição, a duração opcional e a impressão digital SHA-256 de um arquivo gravado externamente. O original fica com você. Gravação pelo painel, sincronização automática e análise acústica ou de vibração ainda estão pendentes. |
 | Veículos e histórico | Cadastrar veículos, separar coletas por data, origem e condição de operação, guardar os dados localmente e consultar o histórico de eventos. Reenviar uma amostra idêntica à mesma sessão preserva uma única leitura. |
@@ -72,6 +82,8 @@ Se o **iPhone não encontrar o ELM**, confira a alimentação, a permissão de B
 
 ## O que foi validado nesta versão
 
-Os 20 testes automatizados passaram. No Mac, um ELM327 simulado entregou os seis sinais ao mesmo coletor usado com Wi-Fi. Um CSV de teste gerou 38 amostras e o relatório preservou o SHA-256 de um arquivo de áudio de teste. No Chrome, foram verificados os três cenários, a exportação JSON e o registro de inspeção. A compatibilidade do adaptador azul, os sinais que o Polo oferece e o áudio real do motor dependem da primeira coleta física.
+Passaram 20 testes da API, 26 testes de lógica móvel e 6 testes de interface em WebKit e Chromium. O pacote iOS ARM64 foi compilado e conferido sem assinatura. Ainda faltam instalação, reabertura no iPhone, câmera, leitura de placa e validação física do BLE com o Polo.
+
+No Mac, um ELM327 simulado entregou os seis sinais ao mesmo coletor usado com Wi-Fi. Um CSV de teste gerou 38 amostras e o relatório preservou o SHA-256 de um arquivo de áudio de teste. No Chrome, foram verificados os três cenários, a exportação JSON e o registro de inspeção. A compatibilidade do adaptador azul, os sinais que o Polo oferece e o áudio real do motor dependem da primeira coleta física.
 
 O histórico nesta pasta reúne os 42 arquivos do pacote CarScan VIGIA v0.2 e as revisões posteriores do CARSCAN. A [arquitetura e lista de rotas](docs/ARCHITECTURE.md), o [protocolo de validação](docs/VALIDATION.md) e a [licença MIT](LICENSE) acompanham o código.

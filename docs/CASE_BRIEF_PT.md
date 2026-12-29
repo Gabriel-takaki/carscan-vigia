@@ -2,7 +2,9 @@
 
 O CarScan é um experimento independente de monitoramento de condição de veículos. O objetivo é investigar se observações OBD2, áudio e, futuramente, vibração podem ser organizadas em séries comparáveis para reconhecer mudanças e orientar inspeções preventivas. A referência é o próprio veículo em condições semelhantes, não apenas um código de falha consultado em um catálogo.
 
-## Evidência de implementação (v0.2)
+## Evidência de implementação (v0.3)
+
+A [POC para iPhone](../apps/mobile/README.md) acrescenta garagem local, tutorial 3D, simulações isoladas, aquisição Bluetooth LE, acompanhamento de manutenção e comparação entre leituras. O pacote iOS compila para ARM64. A instalação e o teste físico com o ELM327 continuam pendentes.
 
 O projeto reúne uma aplicação web minimalista, API em Python/FastAPI, persistência das amostras por veículo e sessão, leitura de códigos registrados, decodificadores OBD2 genéricos em modo somente leitura, regras determinísticas com evidências, exportação de relatórios, histórico de intervenções e testes automatizados. Existe um utilitário opcional de aquisição ELM por Wi-Fi/TCP que ainda não foi validado em um veículo real.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-29
+
+- Added the Capacitor iPhone POC, local garage, on-device plate recognition, guided onboarding and a five-chapter 3D tutorial.
+- Added read-only ELM327 BLE acquisition, separate demonstrations, service records, warnings and trend charts per vehicle.
+- Added WebKit and Chromium flows and an ARM64 bundle check. Installation and physical adapter validation are pending.
+
 ## 0.2.0 — 2026-12-25
 
 - New minimal, neutral responsive visual system.

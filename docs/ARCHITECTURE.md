@@ -2,7 +2,7 @@
 
 ## ADR-001 — Ingestion contract before hardware driver
 
-Input is an ordered session of timestamped observations, per field and vehicle. Acquisition and analysis are separate, allowing CSV replay and future BLE adapters. Readings are stored in their original normalized numeric values, alongside source and operating regime. The browser does not connect to vehicle controllers.
+Input is an ordered session of timestamped observations, per field and vehicle. Separating acquisition and analysis supports CSV replay on the Mac and native BLE on the iPhone. Readings retain their normalized values, source and operating regime. The browser does not connect to vehicle controllers.
 
 ## ADR-002 — Deny arbitrary ECU access
 
@@ -20,6 +20,16 @@ The v0.2 reference deployment is local. SQLite WAL is sufficient for a single lo
 
 The synthetic dataset generator is deterministic. Each session stores provenance; DTCs have explicit states, media is represented by metadata-only SHA256, and reports expose all samples used. Evaluation is re-run from raw samples, and no old findings are carried forward.
 
+## ADR-006 — Local iPhone application
+
+The existing browser dashboard and FastAPI workflow remain independent. The [mobile client](../apps/mobile/README.md) shares the six signal names, session conditions, demonstration scenarios and interpretation rules. Capacitor bundles React, assets and Three.js on the phone while providing native CoreBluetooth, SQLite and Apple Vision. The web preview exercises the same React screens with IndexedDB. A PWA alone cannot supply the native modules in this implementation. Expo and a full Swift rewrite would require a separate UI implementation.
+
+The `Acquisition` contract in `apps/mobile/src/diagnostics` accepts a vehicle identifier, cancellation signal, progress and connection callbacks. It returns a typed session. The app filters by vehicle and acquisition mode before rendering, comparing or generating warnings. A retry never silently changes mode. An empty DTC array represents a successful query with no codes. A null result means the query was unavailable. A previous code remains labelled as unverified until the next successful response.
+
+BLE uses service discovery and checks notification and transmission properties. Candidate 16-bit service/receive/send combinations are `FFF0/FFF1/FFF2`, `FFE0/FFE1/FFE1`, `18F0/2AF0/2AF1` and Nordic UART service 1 with receive 3 and send 2. A matching profile still requires an accepted adapter identity and a valid ECU reading. The encoder allows adapter commands `ATI`, `ATE0`, `ATL0`, `ATH0`, `ATSP0`, `ATDPN` and OBD queries `010C`, `010D`, `0105`, `0142`, `0106`, `0107`, `03`. No arbitrary command input is exposed.
+
+The garage stores one serialized record per entity and an active vehicle key. A service and an updated odometer are saved in a single transaction. Photos are stored separately on iOS. No external lookup provider, account service or data synchronization is configured.
+
 ## Current endpoints
 
 - `GET /healthz` and `GET /v1/capabilities`
@@ -35,7 +45,7 @@ The synthetic dataset generator is deterministic. Each session stores provenance
 ## Next engineering milestones
 
 1. Make a real acquisition session from a verified adapter, manually cross-check sensors against an independent device.
-2. A proper iOS CoreBluetooth BLE transport library with documented GATT profile and tests against iPhone and actual dongle.
+2. Verify the signed iOS app against the physical dongle and record its actual GATT profile, supported responses and interruptions.
 3. ISO-TP response assembly, negative responses, supported-PID discovery and proper source ECU attribution.
 4. Audio timestamp alignment and sample-rate metadata; controlled acoustic analysis, then vibration acquisition and testing.
 5. Stateful baseline comparison by regime, confidence/coverage estimates, and an annotated evaluation set collected with workshop assistance.

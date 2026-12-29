@@ -1,5 +1,7 @@
 # Safety, security and scope
 
+The signed iPhone client uses local SQLite and app files, with no separate database passphrase or cloud account. The mobile BLE reader requires a parked-vehicle confirmation and explicit reader selection. It accepts only [fixed queries](ARCHITECTURE.md#adr-006--local-iphone-application). The optional Safari preview serves compiled UI assets on a private network using a random path for 90 minutes. It provides no API, files from the garage or upload endpoint. Use fictional data on this HTTP preview.
+
 CarScan is experimental software for observation, not for controlling or repairing vehicles.
 
 **Unsupported operations:** no DTC erasure, module coding, immobilizer/key access, actuator activation, flashing, programming, ECU security access or manufacturer protection bypass. An input payload cannot supply arbitrary OBD/CAN commands. The optional hardware collector must be invoked by an operator with `--enable-hardware` and uses only a fixed safe command set.

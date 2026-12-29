@@ -1,6 +1,8 @@
 # First vehicle validation — repeatable acquisition protocol
 
-**Hardware identified:** blue generic Mini ELM327 advertised as Bluetooth/iPhone-compatible. Actual BLE compatibility and GATT service are **unverified**. The CarScan backend does not currently connect to iPhone Bluetooth adapters. First use the adapter's recommended iOS app, or Car Scanner ELM OBD2, to verify the connection and export readings; ensure app/device compatibility rather than assuming all ELM clones work on iOS.
+The test adapter is a blue generic Mini ELM327 advertised as compatible with the iPhone. Its BLE compatibility and GATT profile remain unverified. Follow the [native iPhone checklist](../apps/mobile/README.md) for the first 16-round BLE check-up. Verify persistence on the phone by reopening the signed app offline. The native database is independent of the API.
+
+For the separate 60-second CSV and audio experiment below, use a compatible iPhone app with CSV export, such as Car Scanner ELM OBD2. Disconnect the native reader before switching apps.
 
 **Vehicle:** Volkswagen Polo 2026; engine, fuel, ECU and supported PIDs have not been established.
 
