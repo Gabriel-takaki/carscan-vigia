@@ -2,20 +2,20 @@
 
 O CarScan é um experimento independente de monitoramento de condição de veículos. O objetivo é investigar se observações OBD2, áudio e, futuramente, vibração podem ser organizadas em séries comparáveis para reconhecer mudanças e orientar inspeções preventivas. A referência é o próprio veículo em condições semelhantes, não apenas um código de falha consultado em um catálogo.
 
-## Evidência de implementação (v0.3)
+## Evidência de implementação
 
-A [POC para iPhone](../apps/mobile/README.md) acrescenta garagem local, tutorial 3D, simulações isoladas, aquisição Bluetooth LE, acompanhamento de manutenção e comparação entre leituras. A versão 0.3.0 foi assinada e instalada em um iPhone 17 Pro. O teste físico com o ELM327 continua pendente.
+A [POC para iPhone](../apps/mobile/README.md) acrescenta garagem local, tutorial 3D, simulações isoladas, aquisição Bluetooth LE, acompanhamento de manutenção e comparação entre leituras. Em 29/12/2026, o VIGIA 0.4.0 registrou a [primeira leitura real de um Polo 2026](validacoes/2026-12-29-polo/). O iPhone 17 Pro recebeu os seis sinais em todas as 16 rodadas e salvou 19,74 segundos de áudio no mesmo check-up.
 
 O projeto reúne uma aplicação web minimalista, API em Python/FastAPI, persistência das amostras por veículo e sessão, leitura de códigos registrados, decodificadores OBD2 genéricos em modo somente leitura, regras determinísticas com evidências, exportação de relatórios, histórico de intervenções e testes automatizados. Existe um utilitário opcional de aquisição ELM por Wi-Fi/TCP que ainda não foi validado em um veículo real.
 
 ## Limites documentados
 
-O aplicativo demonstra três cenários **sintéticos**. A versão para iPhone permite gravar o som durante a leitura OBD2 e reproduzi-lo no histórico. A coleta física conjunta com o ELM Bluetooth do laboratório ainda depende de teste de compatibilidade. Análise acústica, vibração, diagnóstico multi-ECU, previsão de falha e validação por oficina continuam pendentes. Não há participação, endosso nem qualquer integração com a Tractian.
+O aplicativo separa a leitura real dos três cenários **sintéticos**. A primeira sessão ficou parcial porque o regime do motor não foi confirmado. O estado do ar-condicionado também ficou sem registro. Ainda falta avaliar a qualidade do áudio, repetir o teste em condições comparáveis e validar a análise acústica em oficina. O projeto ainda não cobre vibração, diagnóstico multi-ECU ou previsão de falhas. Não há participação, endosso nem qualquer integração com a Tractian.
 
 ## O problema técnico interessante
 
-A questão não é construir mais um scanner universal: é criar uma pipeline em que o dado coletado mantém contexto operacional e origem; a inferência é reproduzível; o alerta tem limitação explícita; e o resultado da intervenção volta como evidência. O próximo marco é demonstrar essa pipeline com dados reais e repetidos, medindo perdas, variabilidade e falsos positivos.
+Cada leitura precisa preservar a origem dos dados e as condições em que foram obtidos. O próximo marco é medir a variação entre coletas reais em dias distintos. Os resultados das inspeções em oficina ajudarão a avaliar os alertas e identificar falsos positivos.
 
 ## 35 segundos de apresentação
 
-"Estou construindo o CarScan como um laboratório pessoal de condition monitoring para veículos. Separei o projeto em aquisição, normalização, evidências e histórico de intervenção. Já tenho uma API persistente, parser OBD2 somente leitura, testes e um front que mostra séries e o racional dos alertas. Os dados da demo ainda são sintéticos, de propósito: a próxima etapa é comprovar que a aquisição é reproduzível com um ELM real, incluindo áudio e depois vibração. O que me interessa é o desafio de transformar sinais físicos em decisões auditáveis, sem deixar um modelo inventar diagnósticos." 
+"O CarScan acompanha as mudanças no funcionamento do mesmo carro ao longo do tempo. No primeiro teste com um Polo, o iPhone recebeu 96 valores da central e gravou quase 20 segundos de áudio. O aplicativo guardou tudo no mesmo check-up. Faltou registrar a condição do motor, então a sessão ficou fora da comparação de tendências. Agora quero repetir o teste em condições conhecidas e medir quanto os sinais variam de um dia para o outro."

@@ -1,6 +1,8 @@
 # CarScan VIGIA para iPhone
 
-Cadastre o carro e faça a primeira demonstração sem conectar nada ao veículo. O aplicativo instalado funciona sem servidor. A garagem fica no iPhone. A confirmação da compatibilidade do Mini ELM327 azul com o Polo 2026 depende de um teste físico.
+Cadastre o carro e faça a primeira demonstração sem conectar nada ao veículo. O aplicativo instalado funciona sem servidor. A garagem fica no iPhone.
+
+Na [primeira leitura real do Polo 2026](../../docs/validacoes/2026-12-29-polo/), o VIGIA 0.4.0 registrou 16 rodadas com seis sinais cada e 19,74 s de áudio. A sessão ficou parcial porque a condição do motor foi registrada como **Outro / não sei**. A compatibilidade observada se limita ao conjunto testado.
 
 ## Instalar pelo Mac
 
@@ -99,7 +101,7 @@ O teste [audio.spec.ts](e2e/audio.spec.ts) simula a comunicação com os módulo
 
 ### Teste automático no iPhone
 
-Em um iPhone 17 Pro, o [teste em duas etapas](e2e/ios/run.ts) passou com o SQLite local, a foto gerada, o reconhecimento de `ABC1234` pelo Vision e o tutorial 3D com pausa e repetição. Após reabrir o app, o teste conferiu a garagem, a manutenção e a comparação de dois check-ups simulados com 40 amostras cada. A câmera com uma placa física, a resposta tátil e a conexão ao veículo ainda precisam de verificação manual.
+Em um iPhone 17 Pro, o [teste em duas etapas](e2e/ios/run.ts) passou com o SQLite local, a foto gerada, o reconhecimento de `ABC1234` pelo Vision e o tutorial 3D com pausa e repetição. Após reabrir o app, o teste conferiu a garagem, a manutenção e a comparação de dois check-ups simulados com 40 amostras cada. A câmera com uma placa física e a resposta tátil ainda precisam de verificação manual. A leitura real do Polo foi um teste separado.
 
 Para repetir, use o iPhone já configurado para desenvolvimento. O teste usa a base separada `vigiatest`, sem consultar o adaptador ou abrir a câmera. Mantenha a mesma equipe e o mesmo identificador do app. Salve qualquer formulário em andamento antes de começar.
 

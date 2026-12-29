@@ -1,6 +1,10 @@
 # CarScan Vigia
 
-O CarScan acompanha o mesmo carro ao longo do tempo. Ele guarda leituras OBD2 por sessão, mostra mudanças e permite registrar o que a oficina inspecionou. **No Polo 2026, a primeira confirmação é ver a rotação do motor chegar da central ao iPhone.** Os sinais disponíveis dependem do carro e do adaptador. A coleta física com o Mini ELM327 azul ainda está pendente.
+O CarScan acompanha o mesmo carro ao longo do tempo. Ele guarda leituras OBD2 por sessão, mostra mudanças e permite registrar o que a oficina inspecionou.
+
+**29/12/2026 · Primeira leitura real no Polo 2026.** O VIGIA 0.4.0 recebeu seis sinais em todas as 16 rodadas por Bluetooth LE e salvou 19,74 s de áudio no mesmo check-up. A rotação variou de 973 a 987 rpm. O regime do motor ficou sem confirmação, por isso o app marcou a sessão como parcial.
+
+[Ver o registro e o gráfico](docs/validacoes/2026-12-29-polo/) · [Consultar as 16 amostras](docs/validacoes/2026-12-29-polo/amostras.csv)
 
 [Instalar e testar o VIGIA no iPhone](apps/mobile/README.md) · [Experimentar o painel web com dados fictícios](https://gabriel-takaki.github.io/carscan-vigia/) · [Importar a primeira coleta no Mac](docs/PRIMEIRO_TESTE_PT.md)
 
@@ -88,8 +92,8 @@ Passaram 20 testes da API, 32 testes de lógica móvel e 8 testes de interface e
 
 Em um iPhone 17 Pro, o VIGIA cadastrou dois veículos fictícios, leu uma placa gerada para o teste com o Apple Vision e exibiu os cinco capítulos do tutorial 3D. Ao fechar e reabrir o app, o SQLite preservou a seleção do veículo, as respostas do guia e a manutenção. A foto voltou a aparecer. Foi possível comparar dois check-ups simulados sem levar o aviso P0171 para o histórico real. O [teste no iPhone](apps/mobile/README.md#teste-automático-no-iphone) usou uma base separada e removeu os registros fictícios ao terminar.
 
-Ainda falta testar a câmera com uma placa física e validar a gravação do motor em conjunto com o leitor Bluetooth e a central do Polo.
+Na [coleta física do Polo](docs/validacoes/2026-12-29-polo/), conferimos a sessão real, os valores recebidos e o arquivo de áudio associado no iPhone. Ainda falta verificar a qualidade do som, repetir a leitura em condições comparáveis e testar a câmera com uma placa física.
 
-No Mac, um ELM327 simulado entregou os seis sinais ao mesmo coletor usado com Wi-Fi. Um CSV de teste gerou 38 amostras e o relatório preservou o SHA-256 de um arquivo de áudio de teste. No Chrome, foram verificados os três cenários, a exportação JSON e o registro de inspeção. A compatibilidade do adaptador azul, os sinais que o Polo oferece e o áudio real do motor dependem da primeira coleta física.
+No Mac, um ELM327 simulado entregou os seis sinais ao mesmo coletor usado com Wi-Fi. Um CSV de teste gerou 38 amostras e o relatório preservou o SHA-256 de um arquivo de áudio de teste. No Chrome, foram verificados os três cenários, a exportação JSON e o registro de inspeção. A coleta física no iPhone usou Bluetooth LE. O coletor Wi-Fi ainda precisa de validação no veículo.
 
 O histórico nesta pasta reúne os 42 arquivos do pacote CarScan VIGIA v0.2 e as revisões posteriores do CARSCAN. A [arquitetura e lista de rotas](docs/ARCHITECTURE.md), o [protocolo de validação](docs/VALIDATION.md) e a [licença MIT](LICENSE) acompanham o código.

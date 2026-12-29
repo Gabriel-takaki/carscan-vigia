@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 542" width="1040" height="542" role="img" aria-labelledby="title desc">
+<title id="title">Polo 2026 | Rotação e ajuste de longo prazo durante a gravação</title>
+<desc id="desc">Dezesseis amostras de 0,435 a 18,639 segundos após o início do áudio. Rotação entre 973 e 987 rpm. LTFT de menos 8,59 por cento em todas as rodadas.</desc>
+<rect width="1040" height="542" fill="#f7fbfb" rx="20"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="38" y="46" font-size="19" font-weight="700" fill="#007064" text-anchor="start">VIGIA    /    POLO 2026</text>
+<text x="1000" y="46" font-size="19" font-weight="600" fill="#4a6368" text-anchor="end">16 rodadas   ·   6 sinais por rodada</text>
+<text x="126" y="86" font-size="22" font-weight="700" fill="#143235" text-anchor="start">Rotação do motor  (rpm)</text>
+<text x="970" y="86" font-size="20" font-weight="700" fill="#006d62" text-anchor="end">973 a 987 rpm</text>
+<text x="126" y="301" font-size="22" font-weight="700" fill="#143235" text-anchor="start">Ajuste de longo prazo  (LTFT)</text>
+<text x="970" y="301" font-size="20" font-weight="700" fill="#245b9a" text-anchor="end">−8,59% nas 16 rodadas</text>
+<line x1="126" y1="108" x2="970" y2="108" stroke="#d9e4e6"/>
+<text x="109" y="114" font-size="18" font-weight="500" fill="#4a6368" text-anchor="end">990</text>
+<line x1="126" y1="178" x2="970" y2="178" stroke="#d9e4e6"/>
+<text x="109" y="184" font-size="18" font-weight="500" fill="#4a6368" text-anchor="end">980</text>
+<line x1="126" y1="248" x2="970" y2="248" stroke="#d9e4e6"/>
+<text x="109" y="254" font-size="18" font-weight="500" fill="#4a6368" text-anchor="end">970</text>
+<line x1="126" y1="323" x2="970" y2="323" stroke="#d9e4e6"/>
+<text x="109" y="329" font-size="18" font-weight="500" fill="#4a6368" text-anchor="end">−6%</text>
+<line x1="126" y1="361" x2="970" y2="361" stroke="#d9e4e6"/>
+<text x="109" y="367" font-size="18" font-weight="500" fill="#4a6368" text-anchor="end">−8%</text>
+<line x1="126" y1="399" x2="970" y2="399" stroke="#d9e4e6"/>
+<text x="109" y="405" font-size="18" font-weight="500" fill="#4a6368" text-anchor="end">−10%</text>
+<line x1="126" y1="108" x2="126" y2="248" stroke="#d9e4e6"/>
+<line x1="126" y1="323" x2="126" y2="399" stroke="#d9e4e6"/>
+<text x="126" y="435" font-size="18" font-weight="500" fill="#4a6368" text-anchor="middle">0 s</text>
+<line x1="337" y1="108" x2="337" y2="248" stroke="#d9e4e6"/>
+<line x1="337" y1="323" x2="337" y2="399" stroke="#d9e4e6"/>
+<text x="337" y="435" font-size="18" font-weight="500" fill="#4a6368" text-anchor="middle">5 s</text>
+<line x1="548" y1="108" x2="548" y2="248" stroke="#d9e4e6"/>
+<line x1="548" y1="323" x2="548" y2="399" stroke="#d9e4e6"/>
+<text x="548" y="435" font-size="18" font-weight="500" fill="#4a6368" text-anchor="middle">10 s</text>
+<line x1="759" y1="108" x2="759" y2="248" stroke="#d9e4e6"/>
+<line x1="759" y1="323" x2="759" y2="399" stroke="#d9e4e6"/>
+<text x="759" y="435" font-size="18" font-weight="500" fill="#4a6368" text-anchor="middle">15 s</text>
+<line x1="970" y1="108" x2="970" y2="248" stroke="#d9e4e6"/>
+<line x1="970" y1="323" x2="970" y2="399" stroke="#d9e4e6"/>
+<text x="970" y="435" font-size="18" font-weight="500" fill="#4a6368" text-anchor="middle">20 s</text>
+<polyline points="144.38,150 194.8,216.5 245.44,188.5 296.08,164 346.72,129 397.36,146.5 449.23,164 499.87,216.5 550.51,171 602.5,146.5 654.32,209.5 706.23,167.5 758.13,171 808.86,227 860.68,206 912.58,185" fill="none" stroke="#007568" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="144.38" cy="150" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="194.8" cy="216.5" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="245.44" cy="188.5" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="296.08" cy="164" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="346.72" cy="129" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="397.36" cy="146.5" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="449.23" cy="164" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="499.87" cy="216.5" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="550.51" cy="171" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="602.5" cy="146.5" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="654.32" cy="209.5" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="706.23" cy="167.5" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="758.13" cy="171" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="808.86" cy="227" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="860.68" cy="206" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<circle cx="912.58" cy="185" r="5.5" stroke="white" stroke-width="2" fill="#007568"/>
+<polyline points="144.38,372.28 194.8,372.28 245.44,372.28 296.08,372.28 346.72,372.28 397.36,372.28 449.23,372.28 499.87,372.28 550.51,372.28 602.5,372.28 654.32,372.28 706.23,372.28 758.13,372.28 808.86,372.28 860.68,372.28 912.58,372.28" fill="none" stroke="#2767ab" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="144.38" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="194.8" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="245.44" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="296.08" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="346.72" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="397.36" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="449.23" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="499.87" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="550.51" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="602.5" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="654.32" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="706.23" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="758.13" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="808.86" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="860.68" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<circle cx="912.58" cy="372.28" r="5.5" stroke="white" stroke-width="2" fill="#2767ab"/>
+<rect x="126" y="460" width="844" height="12" rx="6" fill="#cce0df"/>
+<rect x="126" y="460" width="832.84" height="12" rx="6" fill="#1c4149"/>
+<text x="126" y="508" font-size="18" font-weight="500" fill="#4a6368" text-anchor="start">Tempo desde o início do áudio</text>
+<text x="970" y="508" font-size="18" font-weight="700" fill="#1c4149" text-anchor="end">Duração da gravação   19,74 s</text>
+</g>
+</svg>

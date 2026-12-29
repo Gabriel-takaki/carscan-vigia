@@ -39,4 +39,4 @@ Some apps use custom GATT BLE services and adapter-specific framing. A BLE chara
 - Hash-linked local audit entries, **not** a security-grade immutable log.
 - Explicit `docs/SECURITY.md` and reproducible validation instructions.
 
-No metrics or safety claims from other projects transfer to CarScan. In particular, no predictive accuracy, false-positive rate, vehicle coverage, BLE compatibility or operational deployment has been measured for this code.
+No metrics or safety claims from other projects transfer to CarScan. The [2026-12-29 field check](validacoes/2026-12-29-polo/) documents one successful BLE connection and data capture on one Polo. Predictive accuracy, false-positive rates and broader vehicle or adapter compatibility remain unmeasured.

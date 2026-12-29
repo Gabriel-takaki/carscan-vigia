@@ -1,12 +1,14 @@
 # First vehicle validation — repeatable acquisition protocol
 
-The test adapter is a blue generic Mini ELM327 advertised as compatible with the iPhone. Its BLE compatibility and GATT profile remain unverified. Follow the [native iPhone checklist](../apps/mobile/README.md) for the first 16-round BLE check-up. Verify persistence on the phone by reopening the signed app offline. The native database is independent of the API.
+On 2026-12-29, the [first real check-up on the Polo](validacoes/2026-12-29-polo/) returned all six signals in 16 rounds over BLE. The iPhone saved the audio file and the session together. The engine regime was unspecified, so the app marked the check-up partial. A/C state was also unknown. The exact adapter model and GATT profile remain unverified.
+
+Use the [native iPhone checklist](../apps/mobile/README.md) for repeat measurements. Record the actual engine regime and A/C state. Verify persistence on the phone by reopening the signed app offline. The native database is independent of the API.
 
 For the native recording, run the five-second microphone preview before connecting, then leave recording enabled while the technician starts the read. Reopen the report from history and check that the engine is audible, the displayed duration covers the sensor readings, and the recording stays with the same vehicle. Check missing audio and partial recordings separately. The browser tests simulate the bridge and cannot establish physical sound quality.
 
 For the separate 60-second CSV and audio experiment below, use a compatible iPhone app with CSV export, such as Car Scanner ELM OBD2. Disconnect the native reader before switching apps.
 
-**Vehicle:** Volkswagen Polo 2026; engine, fuel, ECU and supported PIDs have not been established.
+The test vehicle was a Volkswagen Polo 2026. The six observed PIDs are listed in the field report. A full supported-PID inventory, ECU identity, engine variant and fuel details remain outside the scope of that record.
 
 ## Baseline experiment
 
