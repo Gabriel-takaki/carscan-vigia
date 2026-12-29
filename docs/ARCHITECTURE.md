@@ -48,8 +48,8 @@ The private file path is derived from the check-up ID under `Library/NoCloud/Vig
 
 ## Next engineering milestones
 
-1. Make a real acquisition session from a verified adapter, manually cross-check sensors against an independent device.
-2. Verify the signed iOS app against the physical dongle and record its actual GATT profile, supported responses and interruptions.
+1. Repeat the [first BLE acquisition](validacoes/2026-12-29-polo/) under documented conditions and cross-check sensor readings against an independent device.
+2. Record the physical adapter's GATT profile, supported responses and interruptions.
 3. ISO-TP response assembly, negative responses, supported-PID discovery and proper source ECU attribution.
 4. Measure recording onset and OBD2 response latency on hardware. Evaluate controlled acoustic comparisons and vibration acquisition.
 5. Stateful baseline comparison by regime, confidence/coverage estimates, and an annotated evaluation set collected with workshop assistance.
