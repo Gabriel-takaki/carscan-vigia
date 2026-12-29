@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#f6f6f3" />
   <title>CarScan — Condição do veículo</title>
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
 <div class="shell">
   <aside class="sidebar">
-    <a class="wordmark" href="/" aria-label="CarScan — início"><span class="mark">C<span class="mark-dot">.</span></span><span>CARSCAN</span></a>
+    <a class="wordmark" href="./" aria-label="CarScan — início"><span class="mark">C<span class="mark-dot">.</span></span><span>CARSCAN</span></a>
     <div class="side-group"><div class="side-title">WORKSPACE</div><div class="side-link active"><span class="side-icon">▦</span> Visão geral</div></div>
     <div class="side-spacer"></div>
     <div class="side-bottom"><span class="tiny-square"></span> Research build <span class="version">0.2.0</span></div>
@@ -33,6 +33,11 @@
       <article class="stat"><span>ACHADOS</span><div class="stat-value numeric" id="issueCount">0</div><div class="stat-foot">Evidências identificadas</div></article>
       <article class="stat"><span>ORIGEM</span><div class="stat-value" id="originText">Simulada</div><div class="stat-foot" id="originFoot">Sem conexão física</div></article>
     </section>
+    <section class="panel journey" aria-label="Evolução demonstrativa">
+      <div class="panel-head"><div><div class="field-label">ACOMPANHAMENTO</div><h2>Evolução entre sessões</h2></div><span class="submark">3 coletas fictícias</span></div>
+      <div class="journey-list" id="journeyList"></div>
+      <p class="journey-note">Compare coletas feitas em condições equivalentes. A sequência ilustra como uma mudança pode orientar a próxima inspeção.</p>
+    </section>
     <section class="content-grid">
       <article class="panel plot-panel">
         <div class="panel-head"><div><div class="field-label">ANÁLISE DE SINAL</div><h2>Correção de combustível</h2></div><span class="submark">LTFT · %</span></div>
@@ -42,9 +47,13 @@
       </article>
       <article class="panel findings-panel"><div class="panel-head"><div><div class="field-label">AVALIAÇÃO</div><h2>Evidências</h2></div><span class="submark" id="ruleCount">0 regras ativadas</span></div><div id="findings"><div class="empty"><span class="empty-symbol">✓</span><strong>Sem alterações relevantes</strong><p>Nenhuma das regras demonstrativas identificou uma condição que requer inspeção.</p></div></div></article>
     </section>
+    <section class="signals-grid">
+      <article class="panel signals-panel"><div class="panel-head"><div><div class="field-label">CONTEXTO DA COLETA</div><h2>Retrato da última leitura</h2></div><span class="submark">OBD2 · sintético</span></div><div class="signal-values" id="signalValues"></div><p class="signal-note">Uma leitura isolada não confirma defeito. O contexto e a repetição da medida importam.</p></article>
+      <article class="panel sources-panel"><div class="panel-head"><div><div class="field-label">FONTES DE EVIDÊNCIA</div><h2>O que entra na análise</h2></div></div><div class="source-row"><span>OBD2</span><strong>Dados simulados nesta demo</strong></div><div class="source-row"><span>Áudio do motor</span><strong>Ainda não coletado</strong></div><div class="source-row"><span>Vibração</span><strong>Ainda não coletada</strong></div><p class="signal-note">Áudio e vibração são etapas futuras do protótipo; nenhum diagnóstico é inferido dessas fontes aqui.</p></article>
+    </section>
     <section class="bottom-grid">
       <article class="panel recent"><div class="panel-head"><div><div class="field-label">RASTREABILIDADE</div><h2>Últimas leituras</h2></div><button class="text-button" id="exportButton">Exportar dados ↗</button></div>
-        <div class="table-scroll"><table><thead><tr><th>HORÁRIO</th><th>RPM</th><th>TEMP.</th><th>LTFT</th><th>TENSÃO</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+        <div class="table-scroll"><table><thead><tr><th>HORÁRIO</th><th>RPM</th><th>TEMP.</th><th>STFT</th><th>LTFT</th><th>TENSÃO</th></tr></thead><tbody id="recentRows"></tbody></table></div>
       </article>
       <article class="panel workflow"><div class="panel-head"><div><div class="field-label">CICLO DE MANUTENÇÃO</div><h2>Próxima ação</h2></div></div><p id="nextAction">Registre uma referência e repita a medição nas mesmas condições para observar mudanças.</p><button class="button outline" id="registerButton">Registrar inspeção <span>↗</span></button><div class="workflow-foot">Coleta → avaliação → inspeção → nova medição</div></article>
     </section>
@@ -53,6 +62,6 @@
 </div>
 <div class="modal-scrim" id="modal" hidden><form class="modal" id="inspectionForm"><div class="field-label">REGISTRO</div><h2>Registrar inspeção</h2><p>Cria um registro de acompanhamento. Não significa que um defeito foi confirmado.</p><label for="inspectionText">Observação</label><textarea id="inspectionText" maxlength="1000" placeholder="Ex.: verificar mangueiras de admissão em oficina" required></textarea><div class="modal-buttons"><button type="button" class="button outline" id="cancelButton">Cancelar</button><button type="submit" class="button primary">Salvar</button></div></form></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/assets/app.js"></script>
+<script src="./assets/app.js"></script>
 </body>
 </html>

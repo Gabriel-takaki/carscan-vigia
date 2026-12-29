@@ -6,6 +6,8 @@ CarScan is a local-first proof of concept for comparative vehicle-condition moni
 
 ![CarScan dashboard, synthetic scenario](docs/assets/overview-desktop.png)
 
+[Abrir painel demonstrativo](https://gabriel-takaki.github.io/carscan-vigia/) · dados inteiramente fictícios, sem conexão com OBD2.
+
 > **Current status: v0.2, experimental.** The bundled scenario data is entirely synthetic. This is not a professional scanner, a safety-certified diagnosis, a prediction of remaining useful life, or a validated replacement for mechanics.
 
 ## What is implemented

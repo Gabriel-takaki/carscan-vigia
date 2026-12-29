@@ -19,7 +19,8 @@ function demoSeries(scenario){
   return Array.from({length:40},(_,i)=>{
     const t=i/39; const noise=Math.sin(i*.72)*.4;
     const ltft=scenario==='normal'?3.3+noise:3.5+t*(scenario==='degradacao'?13:18)+noise;
-    return {timestamp:new Date(Date.UTC(2026,11,25,12,0,i*15)).toISOString(),rpm:Math.round(770+Math.sin(i*.92)*18),coolant_c:89+t*3,stft_pct:scenario==='normal'?1.8+Math.cos(i*.55):2.7+t*5,battery_v:14+Math.sin(i*.37)*.08,ltft_pct:ltft,speed_kmh:0}
+    const day={normal:1,degradacao:8,falha:15}[scenario];
+    return {timestamp:new Date(Date.UTC(2026,9,day,12,0,i*15)).toISOString(),rpm:Math.round(770+Math.sin(i*.92)*18),coolant_c:89+t*3,stft_pct:scenario==='normal'?1.8+Math.cos(i*.55):2.7+t*5,battery_v:14+Math.sin(i*.37)*.08,ltft_pct:ltft,speed_kmh:0}
   });
 }
 function fallbackReport(scenario){
@@ -42,6 +43,7 @@ async function loadServerSession(sessionId){
 }
 async function seed(){
   const button=$('seedButton');button.disabled=true;button.textContent='Carregando...';
+  if(location.hostname.endsWith('github.io')){showFallback('degradacao');toast('Cenário fictício de tendência aberto.');button.disabled=false;button.innerHTML='Carregar demonstração <span>＋</span>';return}
   try {
     const r=await api('/v1/demo/seed',{method:'POST'});state.mode='remote';state.vehicle=r.vehicle;
     state.sessions=r.sessions.map(s=>({id:s.id,name:s.name}));state.selected=state.sessions[0].id;
@@ -79,8 +81,32 @@ function makeFindings(items){
 }
 function makeRows(samples){const body=$('recentRows');body.replaceChildren();for(const s of samples.slice(-4).reverse()){
   const tr=document.createElement('tr');const date=new Date(s.timestamp);
-  for(const text of [Number.isNaN(date.getTime())?'—':date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}),fmt(s.rpm,0),`${fmt(s.coolant_c)} °C`,`${fmt(s.ltft_pct)}%`,`${fmt(s.battery_v,2)} V`]){const td=document.createElement('td');td.textContent=text;tr.append(td)}body.append(tr)
+  for(const text of [Number.isNaN(date.getTime())?'—':date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}),fmt(s.rpm,0),`${fmt(s.coolant_c)} °C`,`${fmt(s.stft_pct)}%`,`${fmt(s.ltft_pct)}%`,`${fmt(s.battery_v,2)} V`]){const td=document.createElement('td');td.textContent=text;tr.append(td)}body.append(tr)
 }}
+function makeJourney(session){
+  const panel=document.querySelector('.journey');panel.hidden=session.source!=='synthetic';
+  if(panel.hidden)return;
+  const list=$('journeyList');list.replaceChildren();
+  const scenarios=['normal','degradacao','falha'];
+  scenarios.forEach((scenario,i)=>{
+    const names={normal:'Referência',degradacao:'Tendência',falha:'Falha simulada'};
+    const entry=state.sessions.find(s=>s.name.startsWith(names[scenario]));if(!entry)return;
+    const sample=demoSeries(scenario).at(-1);
+    const button=document.createElement('button');button.type='button';button.className='journey-item';button.setAttribute('aria-pressed',String(entry.id===state.selected));
+    const date=document.createElement('span');date.className='journey-date';date.textContent=new Date(sample.timestamp).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',timeZone:'UTC'});
+    const title=document.createElement('strong');title.textContent=names[scenario];
+    const value=document.createElement('span');value.className='journey-value';value.textContent=`LTFT ${fmt(sample.ltft_pct)}%`;
+    const caption=document.createElement('small');caption.textContent=i===0?'Base para comparação':i===1?'Mudança a acompanhar':'Código P0171 ilustrativo';
+    button.append(date,title,value,caption);button.addEventListener('click',()=>{ $('sessionSelect').value=entry.id;chooseSession(entry.id) });list.append(button);
+  });
+}
+function makeSignals(samples,session){
+  const target=$('signalValues');target.replaceChildren();const s=samples.at(-1);
+  const values=s?[['RPM',fmt(s.rpm,0)],['Temperatura',`${fmt(s.coolant_c)} °C`],['STFT',`${fmt(s.stft_pct)}%`],['Tensão',`${fmt(s.battery_v,2)} V`]]:[];
+  for(const [label,value] of values){const box=document.createElement('div');box.className='signal-value';const name=document.createElement('span');name.textContent=label;const number=document.createElement('strong');number.textContent=value;box.append(name,number);target.append(box)}
+  document.querySelector('.signals-panel .submark').textContent=session.source==='synthetic'?'OBD2 · sintético':'OBD2 · sessão';
+  document.querySelector('.sources-panel .source-row strong').textContent=session.source==='synthetic'?'Dados simulados nesta demo':'Dados da sessão';
+}
 function render(report){
   state.report=report;const {session,vehicle,samples,analysis}=report;
   safeText($('vehicleName'),`${vehicle.make} ${vehicle.model} · ${vehicle.year}`);
@@ -90,7 +116,7 @@ function render(report){
   safeText($('sampleCount'),samples.length);safeText($('issueCount'),analysis.findings.length);
   safeText($('originText'),session.source==='synthetic'?'Simulada':session.source==='elm'?'OBD2':'Importada');
   safeText($('originFoot'),session.source==='synthetic'?'Sem conexão física':'Aguardando validação');
-  makeChart(samples);makeFindings(analysis.findings);makeRows(samples);
+  makeChart(samples);makeFindings(analysis.findings);makeRows(samples);makeJourney(session);makeSignals(samples,session);
   safeText($('nextAction'),analysis.findings.length?analysis.findings[0].details.guidance:'Registre uma sessão de referência e repita a medição em condições equivalentes para observar mudanças.');
 }
 function download(name,content){const blob=new Blob([JSON.stringify(content,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
@@ -108,6 +134,7 @@ $('cancelButton').addEventListener('click',()=>{$('modal').hidden=true});
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').hidden=true});
 $('inspectionForm').addEventListener('submit',saveInspection);
 (async()=>{
+  if(location.hostname.endsWith('github.io')){showFallback();return}
   try {
     const vehicles=await api('/v1/vehicles');
     if(!vehicles.length){showFallback();return}

@@ -3,7 +3,8 @@ import math
 from datetime import datetime,timedelta,timezone
 
 def samples_for(scenario:str,count:int=40):
-    t0=datetime(2026,12,25,12,0,tzinfo=timezone.utc)
+    day={'normal':1,'degradacao':8,'falha':15}[scenario]
+    t0=datetime(2026,10,day,12,0,tzinfo=timezone.utc)
     points=[]
     for i in range(count):
         phase=i/(count-1)
