@@ -32,6 +32,7 @@ function SessionItem({ session, count, onReport }: { session: Session; count: nu
         <small>{sessionTime(session)}</small>
         <strong>{session.name}</strong>
         <span>{session.mode === 'demo' ? 'Simulação · ' : ''}{statuses[session.status]}
+          {session.mode === 'real' && session.audio && ' · Com áudio'}
           {count > 0 && (count === 1 ? ' · 1 aviso' : ' · ' + count + ' avisos')}
         </span>
       </span>

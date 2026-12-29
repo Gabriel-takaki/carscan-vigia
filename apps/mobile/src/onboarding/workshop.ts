@@ -110,7 +110,7 @@ function linkView(stage: Group, camera: PerspectiveCamera) {
   }
 }
 
-function release(stage: Group) {
+export function release(stage: Group) {
   const materials = new Set<Material>()
   stage.traverse(object => {
     if (!(object instanceof Mesh || object instanceof Line)) return

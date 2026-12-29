@@ -35,12 +35,25 @@ O projeto aceita uma configuração opcional de assinatura para a compilação d
 | Responda às três perguntas ou toque em **Pular pergunta**. | Ao sair antes do fim e reabrir, **Continuar o guia inicial** retoma a etapa salva. |
 | Veja os cinco capítulos, pause e repita um trecho. | O guia apresenta o leitor, a tomada, o encaixe, a ignição e a conexão. Em **Perfil → Como instalar o OBD2**, é possível rever tudo. Sem WebGL, há ilustrações locais. |
 | Toque em **Fazer check-up → Demonstração → Falha simulada → Iniciar demonstração**. | O relatório identifica a simulação, exibe P0171 e mostra 40 amostras em **Detalhes técnicos**. |
+| No relatório de P0171, toque em **Ver áreas em 3D**. | Arraste para girar, use dois dedos para ampliar e selecione **Admissão**, **Coletor** ou **Combustível**. O destaque muda junto com o texto. A ilustração representa um motor genérico de três cilindros. Ela não localiza uma falha no seu carro. |
 | Toque em **Ver demonstrações → Avisos**. Depois volte a **Início**. | P0171 aparece na simulação. A tela inicial ainda informa que o primeiro check-up está pendente. |
 | Execute **Referência** ou **Tendência** e abra **Ver demonstrações → Histórico → Comparar check-ups**. | O gráfico permite alternar os sinais. Referência tem valores estáveis. Tendência simula aumento da correção de combustível. |
 | Em **Avisos → Registrar manutenção**, salve uma troca de óleo. | Em **Início → Histórico**, confira serviço, data e quilometragem. As respostas do guia aparecem separadas dos serviços confirmados. |
 | Cadastre outro carro em **Garagem**, alterne entre eles, feche e reabra o app. | O app conserva a seleção. Cada veículo mantém seu histórico, suas fotos e suas simulações. |
 
 Para experimentar no Mac, use `npm run dev` e abra o endereço local exibido. Para testar no Safari do iPhone antes de assinar, execute `npm run preview:iphone` na pasta `apps/mobile` e escaneie o arquivo `preview-iphone.png` no Mac. Use a mesma rede Wi-Fi privada e mantenha o Mac acordado. O link HTTP dura 90 minutos ou até **Ctrl+C**. Use dados de teste. O endereço muda a cada execução e a garagem do navegador é independente. O Safari não acessa os módulos nativos de BLE, SQLite e leitura de placa.
+
+## Gravar e ouvir o som do motor
+
+1. Abra o VIGIA instalado, selecione o veículo e entre em **Check-up → Leitura OBD2**. A opção **Gravar som do motor** vem marcada. Desmarque para coletar apenas o OBD2.
+2. Antes de conectar o leitor, toque em **Testar microfone por 5 s**, permita o acesso e reproduza a prévia. Esse teste funciona sem o adaptador. A prévia é temporária e sai ao deixar a tela. Se recusou a permissão, confira **Ajustes → Privacidade e Segurança → Microfone → VIGIA**.
+3. Mantenha o iPhone fixo na cabine, com o microfone livre. Desligue o rádio e evite conversas. Use o mesmo local nas próximas medições. Se um acessório de áudio impedir o uso do microfone interno, desconecte o acessório e repita a prévia.
+4. Siga o roteiro de conexão abaixo. Ao selecionar o leitor, permita o microfone se solicitado. Depois de identificar e configurar o adaptador, o app inicia o áudio antes da primeira consulta aos sensores. Confira **Som do motor → Gravando**. Mantenha a tela ativa e o VIGIA em primeiro plano.
+5. A gravação termina com a leitura. A duração depende do adaptador e tem limite de três minutos. Abra **Início → Histórico**, selecione a sessão marcada **Com áudio** e toque em reproduzir em **Som do motor**. Confira o horário, a duração e as amostras em **Detalhes técnicos**. Feche e reabra o VIGIA para conferir se a gravação continua disponível.
+
+Se a central não entregar nenhuma amostra, o arquivo é descartado. Se a conexão cair após a primeira amostra, **Salvar leitura parcial** mantém o trecho de áudio e as leituras disponíveis. **Descartar e tentar de novo** remove ambos. Se o microfone for interrompido, o app sinaliza o trecho parcial quando ele for legível. Se o áudio falhar, as leituras recebidas ainda podem ser salvas.
+
+O arquivo M4A fica no armazenamento local do aplicativo, excluído do backup, com horário de início, duração e frequência de amostragem registrados no check-up. As demonstrações e a prévia no navegador não gravam. O VIGIA não usa o som para diagnosticar defeitos.
 
 ## Conectar e validar o OBD2
 
@@ -67,7 +80,7 @@ Para experimentar no Mac, use `npm run dev` e abra o endereço local exibido. Pa
 - **Leitura real** tenta coletar RPM, velocidade, temperatura do líquido de arrefecimento, tensão da central, STFT e LTFT do banco 1 e códigos armazenados. O app usa uma lista fixa de comandos. Os comandos AT identificam e configuram o leitor. Só há consultas OBD2 dos modos 01 e 03. O app não apaga falhas, programa módulos ou aciona atuadores.
 - **Avisos** distinguem informações do motorista, manutenção, leituras reais e dados fictícios. Há quatro níveis de prioridade. As regras de variação de tensão, temperatura e ajustes de combustível são experimentais. Uma leitura sem avisos não certifica o estado do carro.
 - **Manutenção** usa os dados do serviço registrado. Para o Polo 2026, com uso normal, o limite considerado é 10.000 km ou 12 meses. No uso severo, 10.000 km ou 6 meses. Vale o primeiro limite alcançado. Para outros veículos, consulte o manual. [Plano de manutenção do Polo](https://www.vw.com.br/idhub/content/dam/onehub_pkw/importers/br/literatura-de-bordo/manual-novo-polo/my26/26A_5B1_POL_66_Manual_de_instrucoes.pdf#page=224)
-- **Áudio e vibração** ficam indisponíveis no check-up móvel. O [roteiro no Mac](../../docs/PRIMEIRO_TESTE_PT.md) ensina a vincular o registro de um arquivo externo à sessão de CSV. O aplicativo móvel ainda não captura nem analisa esses sinais.
+- **Som do motor** fica disponível no histórico do iPhone quando gravado. O [roteiro no Mac](../../docs/PRIMEIRO_TESTE_PT.md) cobre um fluxo independente com CSV e arquivos externos. A captura de vibração ainda está pendente.
 
 ## Verificação técnica
 
@@ -81,6 +94,8 @@ npm run ios:build
 ```
 
 O teste de interface abre a versão de produção em WebKit a 390 px e Chromium a 320 px. Ele cobre cadastro, foto, retomada, tutorial, demonstrações, avisos, histórico, troca de carro, persistência no navegador e recusa de BLE fora do app. O teste de compilação confere os recursos web dentro do pacote.
+
+O teste [audio.spec.ts](e2e/audio.spec.ts) simula a comunicação com os módulos nativos, incluindo permissão negada, gravação temporária, 16 rodadas de leitura e recuperação do áudio no histórico. Ele usa dados sintéticos no navegador. Para validar o som físico, repita a prévia e a coleta no iPhone.
 
 ### Teste automático no iPhone
 

@@ -10,6 +10,8 @@
 	<string>O VIGIA usa o Bluetooth para encontrar o adaptador OBD2 escolhido e ler os sinais do veículo durante o check-up.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Fotografe seu veículo ou leia a placa no próprio iPhone para preencher o cadastro.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>O VIGIA usa o microfone do iPhone para testar o som ou gravar o motor durante a leitura OBD2. O áudio do check-up fica salvo neste iPhone.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Escolha uma imagem do veículo para a garagem deste iPhone.</string>
 	<key>UIUserInterfaceStyle</key>

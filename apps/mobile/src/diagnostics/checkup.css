@@ -1,4 +1,13 @@
 .ck { min-width: 0; overflow-wrap: anywhere; }
+.engine-sound { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+.engine-sound :is(h2,.mic-trial) { display: flex; align-items: center; gap: 8px; }
+.engine-sound h2 svg { color: var(--teal); }
+.engine-sound .ck-confirm { padding: 0; border: 0; font-size: 15px; }
+.engine-sound p, .engine-sound small { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.engine-sound audio { display: block; width: 100%; min-width: 0; }
+.engine-sound .mic-trial { justify-content: center; min-height: 44px; font-size: 13px; font-weight: 750; border-radius: 12px; background: #e9f6f1; color: var(--teal); }
+.engine-sound [role=alert], .ck .mic-live { color: #a23327; }
+.ck .mic-live { background: #fff0eb; border-radius: 9px; padding: 4px 8px; }
 .ck .eyebrow { line-height: 1.55; }
 .ck > h1 { font-size: clamp(24px, 7vw, 30px); line-height: 1.2; letter-spacing: -.04em; }
 .ck > p.muted { font-size: 14px; line-height: 1.55; }

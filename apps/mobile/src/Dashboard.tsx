@@ -134,6 +134,6 @@ export function Profile({ vehicle, go }: Navigation) {
       <h2><LockKeyhole size={19}/> Dados locais</h2>
       <p className="muted">Sua garagem fica {Capacitor.isNativePlatform() ? 'neste iPhone' : 'neste navegador'}. Apagar os dados {Capacitor.isNativePlatform() ? 'do aplicativo' : 'do site'} remove o histórico local.</p>
     </div>
-    <p className="muted version">CarScan VIGIA · 0.3.0</p>
+    <p className="muted version">CarScan VIGIA · 0.4.0</p>
   </div>
 }

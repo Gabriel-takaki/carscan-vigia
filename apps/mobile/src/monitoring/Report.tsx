@@ -3,6 +3,8 @@ import type { Session, TrackingProps } from '../types'
 import { checkupFindings, number, sessionsFor, sessionTime, signalKeys, signals, statuses, values } from './analysis'
 import { FindingCard, originFor } from './Findings'
 import { SampleTrend } from './Trend'
+import { EngineSound } from '../diagnostics/EngineSound'
+import { PartsMap } from '../parts/PartsMap'
 
 function TechnicalDetails({ session }: { session: Session }) {
   const regimes = {
@@ -29,7 +31,9 @@ function TechnicalDetails({ session }: { session: Session }) {
             <dd>{sample === undefined ? 'Indisponível' : number(sample, key) + ' ' + signals[key].unit}</dd>
           </div>
         })}
-        <div><dt>Áudio e vibração</dt><dd>Indisponíveis</dd></div>
+        <div><dt>Som do motor</dt><dd>{session.mode === 'real' && session.audio
+          ? session.audio.interrupted ? 'Trecho parcial' : 'Gravado' : 'Sem gravação'}</dd></div>
+        <div><dt>Vibração</dt><dd>Indisponível</dd></div>
       </dl>
     </details>
   )
@@ -64,8 +68,10 @@ export function Report({ vehicle, sessions, session, mode, onCheckup }: Tracking
         {!alerts.length && !incomplete && <p>Repita a leitura nas mesmas condições para acompanhar mudanças no veículo.</p>}
         {incomplete && <p>Verifique a conexão antes de repetir o teste. Consulte abaixo quais sinais responderam.</p>}
       </section>
+      <EngineSound session={session}/>
       {alerts.map(finding =>
         <FindingCard key={finding.id} finding={finding} origin={originFor(finding, demo)} expanded />)}
+      {demo && session.dtcs?.includes('P0171') && <PartsMap/>}
       <SampleTrend session={session} />
       <TechnicalDetails session={session} />
       <button className="btn primary" onClick={onCheckup}>{demo ? 'Outra demonstração' : 'Novo check-up'}</button>

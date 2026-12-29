@@ -42,6 +42,14 @@ export interface Finding {
   action: string
 }
 
+// The filename is derived from the session ID. Sandbox URLs change on iOS updates.
+export interface EngineClip {
+  startedMs: number
+  durationMs: number
+  sampleRate: number
+  interrupted: boolean
+}
+
 export interface Session {
   id: string
   vehicleId: string
@@ -54,6 +62,8 @@ export interface Session {
   samples: Sample[]
   dtcs: string[] | null
   findings: Finding[]
+  audio?: EngineClip
+  audioUnavailable?: boolean
   notes?: string
 }
 

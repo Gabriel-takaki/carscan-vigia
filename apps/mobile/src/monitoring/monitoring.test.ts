@@ -30,6 +30,22 @@ const session: Session = {
 
 const early: Session = { ...session, id: 'earlier', startedAt: '2026-07-01T12:00:00Z' }
 
+test('o relatório preserva sessões antigas e limita o mapa ilustrativo ao exemplo P0171', () => {
+  const render = (item: Session) => renderToStaticMarkup(createElement(Report, {
+    ...tracking([item]), mode: item.mode, session: item,
+  }))
+  const audio = { startedMs: 5000, durationMs: 7200, sampleRate: 44100, interrupted: true }
+  const real = { ...session, dtcs: ['P0171'], audio }
+  assert.match(render(early), /Sem gravação/)
+  assert.match(render(real), /7,2 s/)
+  assert.match(render(real), /Trecho parcial/)
+  assert.doesNotMatch(render(real), /Ver áreas em 3D/)
+  const demo = render({ ...real, mode: 'demo' })
+  assert.match(demo, /Ver áreas em 3D/)
+  assert.doesNotMatch(demo, /Microfone do iPhone/)
+  assert.doesNotMatch(render({ ...session, mode: 'demo' }), /Ver áreas em 3D/)
+})
+
 test('o prazo usa meses de calendário, respeita fim de mês e isola óleo de revisão', () => {
   const severe = { ...polo, usage: 'severe' } as const
   const prior = getMaintenanceAlerts(severe, [oil], '2027-02-27')

@@ -1,5 +1,5 @@
 import { newId } from '../data/id'
-import type { Finding, Sample, Session } from '../types'
+import type { EngineClip, Finding, Sample, Session } from '../types'
 import { decodeFaults, decodePid, lines, pids, setup, signals } from './protocol'
 import type { Command } from './protocol'
 
@@ -20,11 +20,14 @@ export interface Progress {
   dtcs?: string[] | null
 }
 
+export type FinishRecording = (keep: boolean) => Promise<EngineClip | undefined>
+
 export interface Capture {
   vehicleId: string
   signal: AbortSignal
   progress: (update: Progress) => void
   onConnection: (connected: boolean) => void
+  record?: (id: string) => Promise<FinishRecording>
 }
 
 export type Acquisition = (capture: Capture) => Promise<Session>
@@ -183,7 +186,19 @@ export async function captureElm(capture: Capture, conditions: Conditions, query
   const session = sessionFor(vehicleId, 'real', 'Check-up OBD2', conditions)
   const target = 16
   let current: Sample | undefined
+  let finish: FinishRecording | undefined
   try {
+    // Start only after the ELM handshake, just before the first sensor request.
+    if (signal.aborted) throw new Error('Coleta cancelada.')
+    if (capture.record) {
+      try {
+        finish = await capture.record(session.id)
+      } catch {
+        session.audioUnavailable = true
+      }
+    }
+    if (signal.aborted) throw new Error('Coleta cancelada.')
+    session.startedAt = new Date().toISOString()
     for (let i = 0; i < target; i++) {
       current = undefined
       for (const pid of pids) {
@@ -216,6 +231,13 @@ export async function captureElm(capture: Capture, conditions: Conditions, query
     if (!session.samples.length) throw error
     session.status = 'interrupted'
     session.notes = error instanceof Error ? error.message : 'A comunicação com o adaptador foi interrompida.'
+  } finally {
+    if (finish) {
+      const keep = session.samples.length > 0
+      const clip = await finish(keep).catch(() => undefined)
+      if (keep && clip) session.audio = clip
+      else if (keep) session.audioUnavailable = true
+    }
   }
   session.findings = evaluate(session)
   return session

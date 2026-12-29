@@ -1,4 +1,5 @@
 import './monitoring.css'
+import '../parts/parts.css'
 
 export { getAlerts } from './analysis'
 export { getMaintenanceAlerts } from './maintenance'

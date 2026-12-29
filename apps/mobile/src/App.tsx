@@ -9,6 +9,7 @@ import { Checkup } from './diagnostics/Checkup'
 import { Alerts, History, Report, getAlerts } from './monitoring'
 import { applyChange, loadGarage, saveChange, type Change, type Garage } from './data/storage'
 import { releasePhoto, storePhoto } from './data/photos'
+import { removeOrphans } from './data/engineAudio'
 import type { Mode, Session, TrackingProps, Vehicle } from './types'
 
 const tabs = [
@@ -37,7 +38,10 @@ export default function App() {
   const page = trail[trail.length - 1]
 
   useEffect(() => {
-    loadGarage().then(setGarage).catch(() => setError('Não foi possível abrir a garagem. Verifique o espaço disponível e tente novamente.'))
+    loadGarage().then(async data => {
+      await removeOrphans(data.sessions).catch(() => {})
+      setGarage(data)
+    }).catch(() => setError('Não foi possível abrir a garagem. Verifique o espaço disponível e tente novamente.'))
   }, [])
   useLayoutEffect(() => {
     window.scrollTo(0, 0)

@@ -10,7 +10,7 @@ O projeto reúne uma aplicação web minimalista, API em Python/FastAPI, persist
 
 ## Limites documentados
 
-O aplicativo atualmente demonstra três cenários **sintéticos**. O ELM Bluetooth do laboratório ainda depende de teste de compatibilidade. Captura de áudio, vibração, diagnóstico multi-ECU, previsão de falha e validação por oficina ainda não estão implementados. Não há participação, endosso nem qualquer integração com a Tractian.
+O aplicativo demonstra três cenários **sintéticos**. A versão para iPhone permite gravar o som durante a leitura OBD2 e reproduzi-lo no histórico. A coleta física conjunta com o ELM Bluetooth do laboratório ainda depende de teste de compatibilidade. Análise acústica, vibração, diagnóstico multi-ECU, previsão de falha e validação por oficina continuam pendentes. Não há participação, endosso nem qualquer integração com a Tractian.
 
 ## O problema técnico interessante
 

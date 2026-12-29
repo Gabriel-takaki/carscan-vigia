@@ -30,6 +30,10 @@ BLE uses service discovery and checks notification and transmission properties. 
 
 The garage stores one serialized record per entity and an active vehicle key. A service and an updated odometer are saved in a single transaction. Photos are stored separately on iOS. No external lookup provider, account service or data synchronization is configured.
 
+The native EngineAudio plugin uses AVAudioRecorder with the built-in microphone, mono AAC in M4A, and a 180-second upper bound. The app requests permission before connecting. Recording starts after adapter identification and setup, immediately before the first PID query. A finally block closes the file even on errors. The session stores the capture start time in Unix milliseconds, actual audio duration, sample rate and interruption flag. Sensor timestamps reflect message receipt. The two clocks give approximate alignment without sample-level synchronization.
+
+The private file path is derived from the check-up ID under `Library/NoCloud/VigiaAudio`. SQLite stores metadata separately. A failed database write can be retried. The app removes discarded recordings and reconciles unreferenced files on startup after reading the garage. The five-second preview uses its own temporary ID and never creates a session. Demo readings never open the microphone. The P0171 demo includes a generic three-cylinder model with three selectable assemblies and a text fallback.
+
 ## Current endpoints
 
 - `GET /healthz` and `GET /v1/capabilities`
@@ -47,5 +51,5 @@ The garage stores one serialized record per entity and an active vehicle key. A 
 1. Make a real acquisition session from a verified adapter, manually cross-check sensors against an independent device.
 2. Verify the signed iOS app against the physical dongle and record its actual GATT profile, supported responses and interruptions.
 3. ISO-TP response assembly, negative responses, supported-PID discovery and proper source ECU attribution.
-4. Audio timestamp alignment and sample-rate metadata; controlled acoustic analysis, then vibration acquisition and testing.
+4. Measure recording onset and OBD2 response latency on hardware. Evaluate controlled acoustic comparisons and vibration acquisition.
 5. Stateful baseline comparison by regime, confidence/coverage estimates, and an annotated evaluation set collected with workshop assistance.

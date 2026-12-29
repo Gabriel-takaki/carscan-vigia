@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-29
+
+- Added optional iPhone microphone capture from the first OBD2 request through the code check, local playback from history, and a five-second microphone test.
+- Kept partial recordings with interrupted readings only when saved. Added tests for cancellation, unavailable audio, permission refusal, and reopening a check-up through a simulated native bridge.
+- Added an interactive generic engine to the P0171 demonstration with selectable intake, manifold, and fuel assemblies.
+
 ## 0.3.0 — 2026-12-29
 
 - Added the Capacitor iPhone POC, local garage, on-device plate recognition, guided onboarding and a five-chapter 3D tutorial.

@@ -141,6 +141,7 @@ test('os três cenários são determinísticos e mantêm a origem fictícia', as
     const steps: Progress[] = []
     const session = await simulator(scenario)({
       ...context(), progress: p => steps.push(p), onConnection: () => assert.fail('A demo não toca no Bluetooth'),
+      record: async () => assert.fail('A demo não usa o microfone'),
     })
     assert.equal(session.vehicleId, 'polo')
     assert.equal(session.mode, 'demo')
@@ -165,4 +166,77 @@ test('leitor separa resultados completos e parciais com adaptador de bancada sim
   assert.equal(partial.status, 'partial')
   assert.equal(partial.dtcs, null)
   assert.equal(partial.samples[0].ltft_pct, undefined)
+})
+
+const clip = { startedMs: 123, durationMs: 3100, sampleRate: 44100, interrupted: false }
+
+test('inicia o áudio antes do primeiro sensor, para após os códigos e usa o ID da sessão', async () => {
+  const events: string[] = []
+  let id = ''
+  const session = await captureElm({
+    ...context(),
+    record: async key => {
+      id = key
+      events.push('start')
+      return async keep => { events.push(keep ? 'keep' : 'remove'); return clip }
+    },
+  }, conditions, async cmd => { events.push(cmd); return replies[cmd] })
+  assert.equal(session.id, id)
+  assert.equal(session.audio, clip)
+  assert.equal(session.samples.length, 16)
+  assert.deepEqual(events.slice(0, 7), ['ATI', 'ATE0', 'ATL0', 'ATH0', 'ATSP0', 'start', '010C'])
+  assert.deepEqual(events.slice(-3), ['ATDPN', '03', 'keep'])
+})
+
+test('leitor inválido não abre o microfone e central sem dados descarta o arquivo', async () => {
+  const calls: string[] = []
+  const capture: Capture = { ...context(), record: async () => {
+    calls.push('start')
+    return async keep => { calls.push(keep ? 'keep' : 'remove'); return undefined }
+  } }
+  await assert.rejects(captureElm(capture, conditions, async () => 'OUTRO'))
+  assert.deepEqual(calls, [])
+  await assert.rejects(captureElm(capture, conditions, async cmd => cmd.startsWith('01') ? 'NO DATA' : replies[cmd]))
+  assert.deepEqual(calls, ['start', 'remove'])
+})
+
+test('cancelamento durante a abertura do microfone finaliza sem consultar os sensores', async () => {
+  const controller = new AbortController()
+  const calls: boolean[] = []
+  const capture: Capture = { ...context(), signal: controller.signal, record: async () => {
+    controller.abort()
+    return async keep => { calls.push(keep); return undefined }
+  } }
+  await assert.rejects(captureElm(capture, conditions, async cmd => {
+    assert.ok(!cmd.startsWith('01'))
+    return replies[cmd]
+  }), /cancelada/)
+  assert.deepEqual(calls, [false])
+})
+
+test('com amostra, uma queda preserva o trecho de áudio para a escolha de salvar ou descartar', async () => {
+  const stopped: boolean[] = []
+  const session = await captureElm({ ...context(), record: async () => async keep => {
+    stopped.push(keep)
+    return { ...clip, interrupted: true }
+  } }, conditions, async cmd => {
+    if (cmd === '0105') throw Error('Queda de BLE')
+    return replies[cmd]
+  })
+  assert.deepEqual(stopped, [true])
+  assert.ok(session.audio?.interrupted)
+  assert.equal(session.status, 'interrupted')
+  assert.equal(session.samples[0].rpm, 800)
+})
+
+test('falhas no microfone ou no fechamento preservam a telemetria e sinalizam áudio ausente', async () => {
+  for (const failOpen of [true, false]) {
+    const session = await captureElm({ ...context(), record: async () => {
+      if (failOpen) throw Error('Microfone em uso')
+      return async () => { throw Error('Sem espaço') }
+    } }, conditions, async cmd => cmd === '010D' ? '410D01' : replies[cmd])
+    assert.equal(session.samples[0].rpm, 800)
+    assert.equal(session.audio, undefined)
+    assert.ok(session.audioUnavailable)
+  }
 })

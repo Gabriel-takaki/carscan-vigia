@@ -23,7 +23,7 @@ export function finish(color: number, roughness = .52, metalness = .1) {
   return new MeshStandardMaterial({ color, roughness, metalness })
 }
 
-function block(parent: Group, material: Material, size: Position, at: Position, radius = 0) {
+export function block(parent: Group, material: Material, size: Position, at: Position, radius = 0) {
   const geometry = radius ? new RoundedBoxGeometry(...size, 2, radius) : new BoxGeometry(...size)
   const mesh = new Mesh(geometry, material)
   mesh.position.set(...at)

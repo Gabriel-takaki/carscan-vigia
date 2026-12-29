@@ -16,6 +16,7 @@ final class VigiaViewController: CAPBridgeViewController {
 
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(PlateReader())
+        bridge?.registerPluginInstance(EngineAudio())
     }
 }
 
