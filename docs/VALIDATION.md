@@ -7,7 +7,7 @@
 ## Baseline experiment
 
 1. Park safely in ventilated area and record vehicle, mileage, date, fuel and ambient temperature. Do not erase faults.
-2. Connect adapter with ignition on, confirm detected ECU, enumerate supported PIDs and note any unavailable channels.
+2. For the Brazilian Polo 2026, have the Volkswagen dealership perform the diagnostic-port reading as specified in the owner's manual. Follow the [Polo connection and recording instructions](../README.md). Record which channels the ECU provides and which are unavailable.
 3. Warm engine as specified by the vehicle manual. At idle, register engine coolant temperature, RPM, LTFT/STFT when supported and A/C state.
 4. Record a 60-second OBD sequence and a 60-second audio file; keep the phone fixed and note microphone location. Record actual clock offset between systems if possible.
 5. Repeat under comparable conditions on at least two separate days and keep original files. Use samples with timestamps and UTC timezone.

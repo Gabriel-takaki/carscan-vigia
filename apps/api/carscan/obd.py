@@ -36,16 +36,20 @@ def _lines(raw: str, command: str) -> list[list[int]]:
         raise OBDDecodeError('adapter reported no usable data')
     lines = []
     for part in raw.split('\n'):
-        part = part.strip().strip('>')
+        part = part.strip().rstrip('>').strip()
         if not part:
             continue
         if re.sub(r'\s','',part) == command:
             continue
         # Headers: 7E8 04 41 0C ... or 7E8: 04 41 0C ...
-        part = re.sub(r'^(?:[0-9A-F]{3}|[0-9A-F]{8})\s*:?\s*','',part)
+        part = re.sub(r'^(?:[0-9A-F]{3}|[0-9A-F]{8})(?:\s*:\s*|\s+)','',part)
         # Some adapters prefix an indexed line as 0: / 1:
         part = re.sub(r'^[0-9A-F]:\s*','',part)
         compact = re.sub(r'\s+','',part)
+        # ATS0 omits spaces. A compact 11-bit CAN header adds three
+        # hex digits; a headerless reply always contains whole bytes.
+        if re.fullmatch(r'[0-7][0-9A-F]{2}(?:[0-9A-F]{2})+', compact):
+            compact = compact[3:]
         if not re.fullmatch(r'[0-9A-F]+',compact or 'X') or len(compact)%2:
             continue
         values = bytes.fromhex(compact)

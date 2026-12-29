@@ -1,119 +1,77 @@
-# CarScan
+# CarScan Vigia
 
-**Vehicle condition research, beyond fault-code lookup.**
+O CarScan acompanha o mesmo carro ao longo do tempo. Ele guarda leituras OBD2 por sessão, mostra mudanças e permite registrar o que a oficina inspecionou. **No Polo 2026, a primeira confirmação é ver a rotação do motor chegar da central ao iPhone.** Os sinais disponíveis dependem do carro e do adaptador. A coleta física com o Mini ELM327 azul ainda está pendente.
 
-CarScan is a local-first proof of concept for comparative vehicle-condition monitoring. It stores timestamped OBD-II observations, relates measurements to operating context, evaluates explicit rules, and creates traceable maintenance actions. The research direction combines OBD-II with acoustic and vibration sessions, but audio/vibration analysis and iPhone BLE acquisition are **not implemented**.
+[Experimentar o painel com dados fictícios](https://gabriel-takaki.github.io/carscan-vigia/) · [Importar a primeira coleta no Mac](docs/PRIMEIRO_TESTE_PT.md)
 
-![CarScan dashboard, synthetic scenario](docs/assets/overview-desktop.png)
+## O que já funciona
 
-[Abrir painel demonstrativo](https://gabriel-takaki.github.io/carscan-vigia/) · dados inteiramente fictícios, sem conexão com OBD2.
+| Recurso | O que você consegue fazer hoje |
+|---|---|
+| Seis sinais por sessão | Guardar rotação (RPM), velocidade (km/h), temperatura do líquido de arrefecimento (°C), correções de combustível de curto e longo prazo do banco 1 (STFT e LTFT, %) e tensão informada pela central (V). Cada amostra tem horário. |
+| Quatro leituras adicionais | A API também decodifica carga do motor, pressão absoluta do coletor, temperatura do ar de admissão e posição da borboleta se receber a resposta OBD2 correspondente. Esses quatro sinais ficam fora da série histórica atual. |
+| Coleta OBD2 | Importar um CSV no Mac ou usar o coletor de leitura direta com ELM327 **Wi-Fi/TCP** compatível. Para o adaptador **Bluetooth** do Polo, o caminho atual é um app de iPhone compatível que exporte CSV. |
+| Códigos de falha (DTCs) | Decodificar respostas simples e completas do modo 03 e registrar códigos pela API como armazenados, pendentes ou permanentes. O coletor Wi-Fi só consulta os seis sinais da primeira linha. |
+| Áudio e vibração | Associar à sessão a descrição, a duração opcional e a impressão digital SHA-256 de um arquivo gravado externamente. O original fica com você. Gravação pelo painel, sincronização automática e análise acústica ou de vibração ainda estão pendentes. |
+| Veículos e histórico | Cadastrar veículos, separar coletas por data, origem e condição de operação, guardar os dados localmente e consultar o histórico de eventos. Reenviar uma amostra idêntica à mesma sessão preserva uma única leitura. |
+| Painel e alertas | Ver o gráfico de LTFT, as últimas leituras e os achados por sessão. Há regras experimentais para aumento de LTFT, temperatura elevada e DTCs, com orientações específicas para P0171, P0300 e P0301. |
+| Comparação e oficina | Comparar médias de duas sessões equivalentes do mesmo veículo pela API, exportar relatório JSON e registrar uma inspeção. Uma intervenção pode ser concluída, cancelada ou marcada como verificada após a conclusão. |
 
-> **Current status: v0.2, experimental.** The bundled scenario data is entirely synthetic. This is not a professional scanner, a safety-certified diagnosis, a prediction of remaining useful life, or a validated replacement for mechanics.
+**“Sem alerta”** descreve o resultado das regras aplicadas àquela coleta. O relatório informa quantas amostras serviram à análise. A confirmação de uma peça defeituosa depende de diagnóstico em oficina.
 
-## What is implemented
+## 1. Teste o painel antes de ir ao carro
 
-- Restrained, responsive UI that shows the status of a single vehicle and session, an LTFT time series, evidence and latest observations.
-- FastAPI application with SQLAlchemy persistence (SQLite locally, configurable PostgreSQL URL).
-- Vehicle registry, capture sessions, bounded and idempotent sample ingestion, recorded DTCs, metadata for audio/vibration captures (file digest only), interventions and reports.
-- Read-only ELM327 response decoder for a restricted set of standard Mode 01 PIDs and basic complete Mode 03 DTC responses.
-- Explicit, inspectable condition rules; per-sample provenance, limited session comparison and basic audit event hash linking.
-- Three synthetic scenarios (reference, drift, and DTC), explicit provenance indicators, fixture generator and 15 automated tests.
-- Optional **Wi-Fi TCP** ELM327 collector for a parked vehicle. The user must explicitly opt in; hardware, adapter compatibility and measurements remain untested in this repository.
+Abra a [demonstração](https://gabriel-takaki.github.io/carscan-vigia/). Escolha **Referência** e confira as 40 leituras e a origem **Simulada**. Em **Tendência**, procure o achado de correção de combustível. Em **Falha simulada**, procure o código **P0171**. Clique em **Exportar dados** e abra o JSON. Se os três resultados conferem, você já sabe reconhecer uma sessão e exportá-la.
 
-## Architecture
+## 2. Conecte o adaptador no Polo e registre um minuto
 
-```text
-                         Local CarScan UI
-                                |
-                           REST / JSON
-                                |
-              [auth, schemas, bounded ingestion]
-                                |
-          +---------------------+---------------------+
-          |                     |                     |
-    asset/session DB       OBD2 decoders       condition engine
-          |                     |                     |
-    samples / DTCs         only read PIDs      findings + caveats
-          |                     |                     |
-          +---------------------+---------------------+
-                                |
-                 reports / maintenance / audit
+O manual brasileiro do Polo 2026 localiza a tomada OBD2 junto aos pés do motorista, próxima à caixa de fusíveis, e orienta que a leitura da tomada seja feita pela concessionária Volkswagen. Para o primeiro teste no seu Polo, combine essa etapa com a concessionária e leve o Mini ELM327 e o iPhone. [Manual do Polo 2026, seção “Leitura do registro de falhas do veículo”](https://www.vw.com.br/idhub/content/dam/onehub_pkw/importers/br/literatura-de-bordo/manual-novo-polo/my26/26A_5B1_POL_66_Manual_de_instrucoes.pdf#page=238)
 
-    External hardware acquisition is a separate optional tool.
-    No cloud service issues any control commands to a vehicle.
-```
+1. **Plugue e identifique.** Com o Polo estacionado e o freio de estacionamento aplicado, o técnico encaixa o adaptador com a ignição desligada e depois liga a ignição. O motor pode ficar desligado para este teste de conexão. Anote o nome do adaptador e o app indicado na caixa.
+2. **Conecte o iPhone.** Se o adaptador for Bluetooth LE e compatível com o **Car Scanner ELM OBD2**, ative o Bluetooth do iPhone. Dentro do app, abra **Configurações → Adaptador → Bluetooth 4.0 (LE) → Selecionar dispositivo**. Escolha o ELM e toque em **Conectar**. Confirme a conexão com a **ECU** (central do motor). Se só aparece o nome do adaptador, a comunicação com o carro ainda está pendente. [Guia do Car Scanner para iPhone](https://www.carscanner.info/ios-bt4/)
+3. **Grave a telemetria.** Ative **Gravação de dados** e exiba RPM, temperatura e os demais sinais disponíveis na tela de dados ao vivo. Com o motor em marcha lenta e o veículo ao ar livre, registre cerca de 60 segundos. Confira RPM acima de zero e velocidade zero com o carro parado. Anote horário com fuso, ar-condicionado ligado/desligado e se o motor estava frio ou aquecido. [Gravação e exportação no Car Scanner](https://www.carscanner.info/records/)
+4. **Grave o som no mesmo intervalo.** Deixe o iPhone na telemetria. No Mac, abra **QuickTime Player → Arquivo → Nova Gravação de Áudio**. Mantenha o microfone num ponto fixo da cabine, grave e salve o arquivo. Anote a posição e os horários de início e fim. Reproduza alguns segundos e confirme que o som do motor está audível. [Como gravar áudio no QuickTime](https://support.apple.com/guide/quicktime-player/record-audio-qtpf25d6f827/mac)
+5. **Encerre e guarde os originais.** No Car Scanner, toque em **Desconectar** para salvar. Na lista de gravações, deslize o registro para a esquerda e escolha **Mais → Compartilhar → CSV**. Envie o CSV ao Mac e guarde-o com o áudio e as anotações. O técnico desliga a ignição e retira o adaptador. [Exportação no iOS](https://www.carscanner.info/records/)
 
-Source code is grouped by responsibility: `carscan/obd.py` (protocol parsing), `condition.py` (rules), `schemas.py` (contracts), `models.py` (storage), `main.py` (API), `tools/` (opt-in acquisition/import), and `apps/web/` (presentation).
+## 3. Valide o resultado no Mac
 
-## Quick start (Python 3.11+)
+O ambiente deste projeto já está instalado no seu Mac. Abra o Terminal e execute:
 
-```bash
-cd apps/api
-python -m venv .venv
+```sh
+cd "$HOME/Documents/ChatGPT/carscan vigia"
 source .venv/bin/activate
-pip install -r requirements-dev.txt
-PYTHONPATH=. uvicorn carscan.main:app --reload --host 127.0.0.1 --port 8000
+make test
+make dev
 ```
 
-Open `http://127.0.0.1:8000` and click **Carregar demonstração**. This writes three **synthetic** sessions to your local database. The API contract is available at `/docs` in development mode. The page also supports an offline synthetic preview if the API is not running.
+Abra o [painel local](http://127.0.0.1:8000/). Para colocar **sua coleta** nele, siga o [passo a passo de importação do CSV e vínculo do áudio](docs/PRIMEIRO_TESTE_PT.md). O botão **Carregar demonstração** cria sessões fictícias.
 
-To run tests:
+<details>
+<summary>Instalar em outro Mac</summary>
 
-```bash
-cd apps/api
-PYTHONPATH=. pytest -q
+Com Python 3.12 instalado, abra o Terminal na pasta do projeto e execute:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r apps/api/requirements-dev.txt
+make test
+make dev
 ```
 
-Or `make dev` and `make test` from the repo root after installing dependencies. Docker `docker compose up --build` listens on `127.0.0.1:8000` with persistent volume (development only).
+</details>
 
-## Sample API flow
+| O teste passou quando… | Onde conferir |
+|---|---|
+| A central respondeu e o RPM medido corresponde aproximadamente ao conta-giros em marcha lenta. | Dados ao vivo no iPhone. |
+| Há várias leituras reais, com horários diferentes, cobrindo aproximadamente o minuto registrado. | CSV original e relatório da sessão. Confira o veículo, a origem `csv` ou `elm` e a quantidade de amostras. |
+| O som é audível, o intervalo coincide com a telemetria e a impressão digital do arquivo confere. | Arquivo de áudio no Mac, horários anotados e campo `artifacts` do relatório. |
+| Uma segunda coleta pode ser comparada à primeira. | Repita em outro dia, com o mesmo veículo, marcha lenta aquecida, ar-condicionado no mesmo estado e microfone no mesmo ponto. Confira `comparable` na API. |
 
-```bash
-# The sample data endpoint is disabled in production.
-curl -X POST http://127.0.0.1:8000/v1/demo/seed
+Se o **iPhone não encontrar o ELM**, confira a alimentação, a permissão de Bluetooth e o modelo/app indicado na caixa. Se o ELM aparecer sem conexão com a ECU, peça ao técnico para verificar a ignição e o perfil do veículo. Se apenas um sensor retornar `NO DATA`, deixe o campo vazio e registre quais sinais responderam.
 
-# Read a standard PID response (no hardware activity):
-curl -s http://127.0.0.1:8000/v1/obd/decode \
-  -H 'Content-Type: application/json' \
-  -d '{"command":"010C","response":"41 0C 1A F8"}'
-# {"command":"010C","field":"rpm","unit":"rpm","value":1726.0}
-```
+## O que foi validado nesta versão
 
-For a real capture, see [First vehicle test](docs/VALIDATION.md) and the **explicitly opt-in Wi-Fi-only** tool `tools/collect_wifi.py`. With your generic blue ELM327 Bluetooth and iPhone, first verify that the adapter really speaks BLE; the Python TCP tool is not compatible with an ordinary Bluetooth Classic device or directly with an iPhone.
+Os 20 testes automatizados passaram. No Mac, um ELM327 simulado entregou os seis sinais ao mesmo coletor usado com Wi-Fi. Um CSV de teste gerou 38 amostras e o relatório preservou o SHA-256 de um arquivo de áudio de teste. No Chrome, foram verificados os três cenários, a exportação JSON e o registro de inspeção. A compatibilidade do adaptador azul, os sinais que o Polo oferece e o áudio real do motor dependem da primeira coleta física.
 
-For the Polo 2026 and the purchased adapter, see the [Portuguese first-test checklist](docs/PRIMEIRO_TESTE_PT.md).
-
-## Working boundaries
-
-- Read-only command allowlist; the API has **no arbitrary ELM/CAN command endpoint** and no ECU write, erase, actuator, programming, security-access or SFD bypass paths.
-- Condition logic is transparent. Thresholds are *educational heuristics*; an LLM is not part of the decision chain.
-- Comparisons are refused if operating regimes differ or there are too few valid observations.
-- API key required for `CARSCAN_ENV=production`. Local developer environment is intentionally unauthenticated: **never expose the development server to the internet**.
-- Schema is bootstrapped with `create_all` for a local proof of concept. Alembic migrations, multi-tenant controls, device attestation, full access logs, signed artifacts, retention policies, and rate limiting are still outstanding.
-
-## Repository map
-
-```text
-apps/
-  api/
-    carscan/        # FastAPI, SQLAlchemy, OBD decoding, rules, demo fixtures
-    tests/          # unit and API integration tests
-  web/              # standalone CSS + JS UI; no remote assets
-examples/           # synthetic example CSV from the earlier concept
-.github/workflows/ # CI
-tools/             # opt-in ELM Wi-Fi collector, normalized CSV import, visual QA
-docs/              # architecture, protocol research, security, validation, case brief
-```
-
-## Research background
-
-- [Elm Electronics ELM327 reference](https://www.elmelectronics.com/wp-content/uploads/2017/01/ELM327DS.pdf)
-- [edu-amr/elm327](https://github.com/edu-amr/elm327) — transport separation, simulated ECU and tests
-- [Ircama/ELM327-emulator](https://github.com/Ircama/ELM327-emulator) — proxy/emulator for repeatable protocol tests
-- [Tractian Talos](https://github.com/tractian/talos) — policy boundaries, audits and explicit OT safety model, **inspiration only**
-
-See [protocol research](docs/RESEARCH.md) for scope, licensing and limitations. No proprietary app code has been reused. This project is independent and unaffiliated with Tractian, VW or scanner vendors.
-
-## License
-
-MIT for original CarScan code. Referenced open-source packages retain their own licenses. No third-party source files are vendored in this project.
+O histórico nesta pasta reúne os 42 arquivos do pacote CarScan VIGIA v0.2 e as revisões posteriores do CARSCAN. A [arquitetura e lista de rotas](docs/ARCHITECTURE.md), o [protocolo de validação](docs/VALIDATION.md) e a [licença MIT](LICENSE) acompanham o código.
