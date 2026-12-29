@@ -10,6 +10,7 @@ O CarScan acompanha o mesmo carro ao longo do tempo. Ele guarda leituras OBD2 po
 2. Cadastre o carro, responda às perguntas opcionais e assista ao guia 3D. Em **Check-up → Demonstração → Falha simulada**, procure **P0171** no relatório. Confira **Ver demonstrações → Avisos**. A simulação fica separada da condição real do veículo.
 3. Na demonstração de P0171, toque em **Ver áreas em 3D**. Gire o motor genérico e selecione admissão, [coletor](docs/screenshots/vigia-motor-3d.png) ou combustível. O destaque ajuda a entender a região, sem apontar uma peça defeituosa.
 4. Em **Check-up → Leitura OBD2**, toque em **Testar microfone por 5 s** para gravar e ouvir uma prévia. Para a coleta com o técnico, siga [Conectar e validar o OBD2](apps/mobile/README.md#conectar-e-validar-o-obd2). Com **Gravar som do motor** marcado, o VIGIA registra o som durante a leitura e guarda tudo no mesmo check-up. Ouça em **Histórico → Com áudio**.
+5. Abra **Perfil → Acervo 3D do Polo** para explorar [126 peças e conjuntos em 17 sistemas](apps/mobile/polo-3d/PECAS.md). O [subprojeto Polo 3D](apps/mobile/polo-3d/) também gera um visualizador para o Mac e arquivos GLB individuais.
 
 O roteiro das seções 1 a 3 abaixo cobre o painel web, a coleta em CSV e a gravação de áudio externa no Mac. As bases do iPhone, do navegador e da API são independentes.
 
@@ -84,7 +85,7 @@ Se o **iPhone não encontrar o ELM**, confira a alimentação, a permissão de B
 
 ## O que foi validado nesta versão
 
-Passaram 20 testes da API, 32 testes de lógica móvel e 8 testes de interface em WebKit e Chromium. A integração do áudio com o OBD2 foi exercitada com respostas de um ELM327 simulado e uma gravação fictícia, incluindo a reabertura do relatório.
+Passaram 20 testes da API, 35 testes de lógica móvel e 10 testes de interface em WebKit e Chromium. A integração do áudio com o OBD2 foi exercitada com respostas de um ELM327 simulado e uma gravação fictícia, incluindo a reabertura do relatório.
 
 Em um iPhone 17 Pro, o VIGIA cadastrou dois veículos fictícios, leu uma placa gerada para o teste com o Apple Vision e exibiu os cinco capítulos do tutorial 3D. Ao fechar e reabrir o app, o SQLite preservou a seleção do veículo, as respostas do guia e a manutenção. A foto voltou a aparecer. Foi possível comparar dois check-ups simulados sem levar o aviso P0171 para o histórico real. O [teste no iPhone](apps/mobile/README.md#teste-automático-no-iphone) usou uma base separada e removeu os registros fictícios ao terminar.
 

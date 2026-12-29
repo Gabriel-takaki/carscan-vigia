@@ -39,7 +39,9 @@ function TechnicalDetails({ session }: { session: Session }) {
   )
 }
 
-export function Report({ vehicle, sessions, session, mode, onCheckup }: TrackingProps & { session: Session }) {
+export function Report({ vehicle, sessions, session, mode, onCheckup, onPart }: TrackingProps & {
+  session: Session; onPart?: (id: string) => void
+}) {
   if (session.vehicleId !== vehicle.id || mode !== session.mode) {
     return <p className="card">Selecione o veículo e o modo deste relatório para consultá-lo.</p>
   }
@@ -71,7 +73,7 @@ export function Report({ vehicle, sessions, session, mode, onCheckup }: Tracking
       <EngineSound session={session}/>
       {alerts.map(finding =>
         <FindingCard key={finding.id} finding={finding} origin={originFor(finding, demo)} expanded />)}
-      {demo && session.dtcs?.includes('P0171') && <PartsMap/>}
+      {demo && session.dtcs?.includes('P0171') && <PartsMap onPart={onPart}/>}
       <SampleTrend session={session} />
       <TechnicalDetails session={session} />
       <button className="btn primary" onClick={onCheckup}>{demo ? 'Outra demonstração' : 'Novo check-up'}</button>

@@ -1,0 +1,5 @@
+@font-face { font-family: 'Manrope Variable'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2') }
+body { margin: 0; color: #162f34; background: #f3f7f7; font-family: 'Manrope Variable', system-ui, sans-serif; -webkit-text-size-adjust: 100% }
+html { color-scheme: light }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+@media (max-width: 355px) { .pc-head div:last-child { font-size: 11px } }

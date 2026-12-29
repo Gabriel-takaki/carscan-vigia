@@ -1,5 +1,5 @@
 import {
-  Activity, ArrowRight, Bell, Bluetooth, BookOpen, CarFront, ChevronDown,
+  Activity, ArrowRight, Bell, Bluetooth, BookOpen, Box, CarFront, ChevronDown,
   ChevronRight, Clock3, Droplet, Gauge, History as HistoryIcon, LockKeyhole, Pencil,
   Play, ScanLine, Settings2, Wrench,
 } from 'lucide-react'
@@ -34,7 +34,7 @@ export function Welcome({ add }: { add: () => void }) {
 }
 
 export type Page = 'home' | 'garage' | 'new' | 'edit' | 'guide' | 'tutorial' | 'alerts' | 'history'
-  | 'demo' | 'demoAlerts' | 'profile' | 'checkup' | 'report'
+  | 'demo' | 'demoAlerts' | 'profile' | 'checkup' | 'report' | 'parts'
 
 type Navigation = { vehicle: Vehicle; go: (page: Page) => void }
 
@@ -109,6 +109,9 @@ export function Dashboard({ vehicle, go, sessions, services, alerts, connected, 
         <Clock3/><span>{latestTitle}<small>{displayDay(showService ? service.date : last)}</small></span><ChevronRight/>
       </button>
     </section>}
+    {/\bpolo\b/i.test(vehicle.model) && <button className="link-row card" onClick={() => go('parts')}>
+      <Box/><span>Acervo 3D do Polo<small>Explore as peças e os sistemas do Polo 2026</small></span><ChevronRight/>
+    </button>}
     <button className="link-row demo-link" onClick={() => go('demo')}>
       <Play/><span>Ver demonstrações<small>Simulações de check-up deste veículo</small></span><ChevronRight/>
     </button>
@@ -128,12 +131,13 @@ export function Profile({ vehicle, go }: Navigation) {
       <button className="link-row" onClick={() => go('garage')}><CarFront/><span>Minha garagem</span><ChevronRight/></button>
       <button className="link-row" onClick={() => go('guide')}><Settings2/><span>Atualizar respostas iniciais</span><ChevronRight/></button>
       <button className="link-row" onClick={() => go('tutorial')}><BookOpen/><span>Como instalar o OBD2</span><ChevronRight/></button>
+      <button className="link-row" onClick={() => go('parts')}><Box/><span>Acervo 3D do Polo</span><ChevronRight/></button>
       <button className="link-row" onClick={() => go('demo')}><Activity/><span>Ver demonstrações</span><ChevronRight/></button>
     </div>
     <div className="card profile-info">
       <h2><LockKeyhole size={19}/> Dados locais</h2>
       <p className="muted">Sua garagem fica {Capacitor.isNativePlatform() ? 'neste iPhone' : 'neste navegador'}. Apagar os dados {Capacitor.isNativePlatform() ? 'do aplicativo' : 'do site'} remove o histórico local.</p>
     </div>
-    <p className="muted version">CarScan VIGIA · 0.4.0</p>
+    <p className="muted version">CarScan VIGIA · 0.5.0</p>
   </div>
 }

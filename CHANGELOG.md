@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — 2026-12-29
+
+- Added an offline Polo reference library with 126 original illustrations across 17 systems, searchable by function, system and powertrain.
+- Linked the three P0171 demo regions to individual models and added a standalone viewer with GLB downloads, a CSV index and a printable parts list.
+- Added mobile navigation and geometry tests, GLB round-trip checks and an offline browser test with a static fallback.
+
 ## 0.4.0 — 2026-12-29
 
 - Added optional iPhone microphone capture from the first OBD2 request through the code check, local playback from history, and a five-second microphone test.

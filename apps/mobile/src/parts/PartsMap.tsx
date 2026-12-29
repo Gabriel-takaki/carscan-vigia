@@ -13,7 +13,10 @@ const zones: { id: Zone; label: string; part: string; text: string }[] = [
 
 type View = ReturnType<typeof import('./engineView').engineView>
 
-function Explorer() {
+type Props = { onPart?: (id: string) => void }
+const detailIds = { intake: 'caixa-filtro-ar', manifold: 'coletor-admissao', fuel: 'bico-injetor' }
+
+function Explorer({ onPart }: Props) {
   const [zone, setZone] = useState(zones[0])
   const canvas = useRef<HTMLCanvasElement>(null)
   const [view, setView] = useState<View>()
@@ -52,15 +55,18 @@ function Explorer() {
       <p>{zone.text}</p>
     </div>
     <small>Motor genérico. A posição das peças varia por versão. O P0171 indica mistura pobre e exige confirmação da causa.</small>
+    {onPart && <button className="btn secondary" onClick={() => onPart(detailIds[zone.id])}>
+      Explorar peça no acervo do Polo
+    </button>}
   </>
 }
 
-export function PartsMap() {
+export function PartsMap({ onPart }: Props) {
   const [open, setOpen] = useState(false)
   return <section className="card parts-map">
     <button type="button" className="parts-trigger" aria-expanded={open} onClick={() => setOpen(!open)}>
       <Box size={21} /> {open ? 'Fechar mapa 3D' : 'Ver áreas em 3D'} <span>P0171</span>
     </button>
-    {open && <Explorer />}
+    {open && <Explorer onPart={onPart} />}
   </section>
 }

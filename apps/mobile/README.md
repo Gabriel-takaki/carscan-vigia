@@ -43,6 +43,14 @@ O projeto aceita uma configuração opcional de assinatura para a compilação d
 
 Para experimentar no Mac, use `npm run dev` e abra o endereço local exibido. Para testar no Safari do iPhone antes de assinar, execute `npm run preview:iphone` na pasta `apps/mobile` e escaneie o arquivo `preview-iphone.png` no Mac. Use a mesma rede Wi-Fi privada e mantenha o Mac acordado. O link HTTP dura 90 minutos ou até **Ctrl+C**. Use dados de teste. O endereço muda a cada execução e a garagem do navegador é independente. O Safari não acessa os módulos nativos de BLE, SQLite e leitura de placa.
 
+## Acervo 3D do Polo
+
+Em **Perfil → Acervo 3D do Polo → Escolher peça**, busque `pinça`, selecione **Pinça de freio** e gire a peça. Confira a descrição e a posição típica. Em **Próxima**, aparecem as pastilhas. Também dá para filtrar por sistema e versão. Os modelos são ilustrativos e a aplicação exata depende da configuração do carro.
+
+Na demonstração do P0171, abra **Ver áreas em 3D → Combustível → Explorar peça no acervo do Polo**. Confira se abriu o **Bico injetor** e volte ao relatório. Essa navegação funciona sem leitor e sem gravar áudio.
+
+[Consultar as 126 peças](polo-3d/PECAS.md) · [Gerar o visualizador offline e os arquivos 3D](polo-3d/README.md)
+
 ## Gravar e ouvir o som do motor
 
 1. Abra o VIGIA instalado, selecione o veículo e entre em **Check-up → Leitura OBD2**. A opção **Gravar som do motor** vem marcada. Desmarque para coletar apenas o OBD2.

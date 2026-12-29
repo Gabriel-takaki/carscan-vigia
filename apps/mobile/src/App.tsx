@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, Bell, CarFront, ChevronRight, CircleUserRound, House, ScanLine, X } from 'lucide-react'
 import { Capacitor } from '@capacitor/core'
 import { Haptics, ImpactStyle } from '@capacitor/haptics'
@@ -12,6 +12,7 @@ import { releasePhoto, storePhoto } from './data/photos'
 import { removeOrphans } from './data/engineAudio'
 import type { Mode, Session, TrackingProps, Vehicle } from './types'
 
+const Acervo = lazy(() => import('../polo-3d/Acervo'))
 const tabs = [
   { id: 'home', title: 'Início', icon: House },
   { id: 'garage', title: 'Garagem', icon: CarFront },
@@ -30,6 +31,7 @@ export default function App() {
   const [trail, setTrail] = useState<Page[]>(['home'])
   const [editId, setEditId] = useState<string>()
   const [report, setReport] = useState<Session>()
+  const [partId, setPartId] = useState<string>()
   const [initialMode, setInitialMode] = useState<Mode | null>(null)
   const [connected, setConnected] = useState(false)
   const saving = useRef(false)
@@ -70,6 +72,7 @@ export default function App() {
   const go = (destination: Page, mode: Mode | null = null) => {
     if (destination === 'checkup') setInitialMode(mode)
     if (destination === 'edit') setEditId(vehicle.id)
+    if (destination === 'parts') setPartId(undefined)
     setTrail(prev => destination === 'home' ? ['home'] : [...prev, destination])
     tap()
   }
@@ -136,6 +139,9 @@ export default function App() {
       case 'garage': return <GarageList vehicles={garage!.vehicles} selectedId={vehicle.id}
         select={select} edit={id => { go('edit'); setEditId(id) }} add={() => go('new')}/>
       case 'profile': return <Profile vehicle={vehicle} go={go}/>
+      case 'parts': return <Suspense fallback={<p role="status">Abrindo o acervo…</p>}>
+        <Acervo embedded start={partId}/>
+      </Suspense>
       case 'tutorial':
       case 'guide':
         return <Onboarding vehicle={vehicle} tutorialOnly={page === 'tutorial'}
@@ -167,7 +173,7 @@ export default function App() {
       case 'alerts': return <Alerts {...tracking}/>
       case 'history': return <History {...tracking}/>
       case 'report': return report && <>
-        <Report {...tracking} session={report}/>
+        <Report {...tracking} session={report} onPart={id => { go('parts'); setPartId(id) }}/>
         {demo && <button className="btn secondary report-return" onClick={() => setTrail(['home','demo'])}>
           Ver demonstrações <ChevronRight size={18}/></button>}
       </>
@@ -176,9 +182,9 @@ export default function App() {
     }
   }
 
-  const focused = ['new','edit','guide','tutorial','checkup'].includes(page)
+  const focused = ['new','edit','guide','tutorial','checkup','parts'].includes(page)
   const showBack = focused || ['demo','demoAlerts','report','history'].includes(page)
-  const title = page === 'new' ? 'Minha garagem' : (editing ?? vehicle)?.model
+  const title = page === 'parts' ? 'Polo 2026 · Acervo 3D' : page === 'new' ? 'Minha garagem' : (editing ?? vehicle)?.model
   return <div className={'app-shell' + (focused ? ' focused' : '')}>
     <header className="app-bar">
       {showBack ? <>
