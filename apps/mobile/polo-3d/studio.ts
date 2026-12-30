@@ -89,7 +89,7 @@ export function studio(canvas: HTMLCanvasElement, thumbnail = false) {
   resize()
   orbit.addEventListener('change', draw)
   return {
-    show, reset, spin,
+    show, reset, spin, draw,
     zoom(factor: number) {
       camera.zoom = Math.min(orbit.maxZoom, Math.max(orbit.minZoom, camera.zoom * factor))
       camera.updateProjectionMatrix()

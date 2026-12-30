@@ -1,0 +1,62 @@
+.trip-shell {
+  --ink:#202328; --muted:#5e646e; --line:#dee1e5; --teal:#252930;
+  background:#f2f3f5; color:var(--ink); accent-color:var(--teal);
+  font-variant-numeric:tabular-nums;
+}
+.trip-shell .btn.primary { box-shadow:none; background:#22252b }
+.trip-shell .btn.secondary { box-shadow:inset 0 0 0 1px #d9dce0; background:#fff }
+.trip-shell .app-bar { padding-bottom:14px }
+.trip-shell .app-bar .icon-btn { box-shadow:none }
+.trip-shell .app-bar strong { font-weight:800 }
+.trip-shell select { border-color:var(--line); font-weight:700; letter-spacing:-.03em }
+.trip-stack, .trip-card { display:grid; grid-template-columns:minmax(0,1fr); gap:14px }
+.trip-stack { font-size:14px; line-height:1.45 }
+.trip-stack h1 { font-size:24px; margin-top:6px }
+.trip-stack h2 { font-size:18px; display:flex; align-items:center; gap:8px }
+.trip-card, .trip-summary, .trip-running, .trip-tile { border-radius:20px }
+.trip-card { background:white; border:1px solid #e4e6e9; padding:16px; gap:13px }
+.trip-card p { color:#4b5059 }
+.trip-stack .trip-note { color:var(--muted); font-size:13px; line-height:1.55 }
+.trip-car { gap:8px }
+.trip-car select { padding-left:0; border:0; border-radius:0; min-height:38px; padding-block:4px; font-size:clamp(16px,4.6vw,22px) }
+.trip-kicker { display:flex; gap:6px; align-items:center; color:var(--muted); text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:.08em }
+.trip-tag { background:#eff0f2; padding:4px 9px; font-size:11px; border-radius:12px; font-weight:750 }
+.trip-mode, .trip-grid, .trip-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+.trip-mode { background:#edeef0; border-radius:14px; padding:4px; gap:2px }
+.trip-mode button { display:flex; align-items:center; justify-content:center; gap:5px; font-size:14px; min-height:42px; font-weight:700; border-radius:11px; color:var(--muted) }
+.trip-mode [aria-pressed=true] { background:#fff; color:var(--ink); box-shadow:0 2px 5px #161a2112 }
+.trip-reader, .trip-item { text-align:left; min-height:48px; border-top:1px solid var(--line); padding-top:9px; overflow-wrap:anywhere }
+.trip-reader span { flex:1 }
+.trip-reader[aria-pressed=true] { font-weight:800; color:#126553 }
+.trip-check { display:flex; align-items:flex-start; gap:11px; font-size:14px; padding-block:4px; font-weight:600 }
+.trip-check input { flex-shrink:0; margin:1px 0 0; width:20px; height:20px }
+.trip-item small { display:block; font-size:13px; margin-top:4px; color:var(--muted) }
+.trip-running, .trip-summary { background:#24272c; padding:18px 19px; color:white }
+.trip-running .trip-kicker { color:#e2e5e9 }
+.trip-running i { width:8px; height:8px; border-radius:50%; background:#87e3c0 }
+.trip-running h2 { margin:14px 0 3px; font-size:17px }
+.trip-running p { font-size:13px; color:#d2d6db }
+.trip-tile { display:flex; flex-direction:column; background:#fff; padding:13px 14px; min-height:114px; gap:4px; overflow:hidden }
+.trip-tile span, .trip-tile small { font-weight:650; font-size:12px; color:var(--muted) }
+.trip-tile small { margin-top:auto; font-weight:500 }
+.trip-tile div { font-size:12px; color:var(--muted) }
+.trip-tile strong { color:var(--ink); font-weight:750; font-size:clamp(24px,6.8vw,32px); letter-spacing:-.035em }
+.trip-tile svg { color:#727c89; margin-top:auto }
+.trip-running .trip-tile { background:none; padding:0; min-height:0; margin:10px 0; border-radius:0 }
+.trip-running .trip-tile div, .trip-running .trip-tile span, .trip-running .trip-tile svg, .trip-running .trip-tile small { color:#cdd3db }
+.trip-running .trip-tile strong { color:white; font-size:51px; line-height:1.1 }
+.trip-count { border-top:1px solid #46494d; padding-top:12px; font-size:12px; color:#e0e2e5 }
+.trip-summary { gap:18px 10px; font-size:12px; color:#cbd1da }
+.trip-summary svg { margin-right:5px }
+.trip-summary strong { font-size:clamp(17px,4.9vw,24px); letter-spacing:-.035em; display:block; margin-top:4px; color:white }
+.trip-insight, .trip-plot { border-top:1px solid var(--line); padding-top:12px }
+.trip-insight p { margin-top:5px }
+.trip-plot { font-size:12px; color:var(--muted) }
+.trip-plot svg { background:repeating-linear-gradient(0deg,#eaedf0 0 1px,transparent 1px 27px); margin:12px 0; color:#46566a }
+@media (max-width:350px) {
+  .trip-card { padding:12px }
+  .trip-tile { padding:11px; min-height:106px }
+  .trip-tile strong { font-size:21px }
+  .trip-running, .trip-summary { padding:15px }
+  .trip-mode button { font-size:13px }
+}

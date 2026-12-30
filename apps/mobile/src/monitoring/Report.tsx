@@ -4,6 +4,7 @@ import { checkupFindings, number, sessionsFor, sessionTime, signalKeys, signals,
 import { FindingCard, originFor } from './Findings'
 import { SampleTrend } from './Trend'
 import { EngineSound } from '../diagnostics/EngineSound'
+import { BeltReview } from '../diagnostics/BeltReview'
 import { PartsMap } from '../parts/PartsMap'
 
 function TechnicalDetails({ session }: { session: Session }) {
@@ -71,6 +72,7 @@ export function Report({ vehicle, sessions, session, mode, onCheckup, onPart }: 
         {incomplete && <p>Verifique a conexão antes de repetir o teste. Consulte abaixo quais sinais responderam.</p>}
       </section>
       <EngineSound session={session}/>
+      {!demo && session.audio && <BeltReview key={session.id} id={session.id}/>}
       {alerts.map(finding =>
         <FindingCard key={finding.id} finding={finding} origin={originFor(finding, demo)} expanded />)}
       {demo && session.dtcs?.includes('P0171') && <PartsMap onPart={onPart}/>}

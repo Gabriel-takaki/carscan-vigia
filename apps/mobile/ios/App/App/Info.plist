@@ -7,9 +7,18 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>pt-BR</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>O VIGIA usa o Bluetooth para encontrar o adaptador OBD2 escolhido e ler os sinais do veículo durante o check-up.</string>
+	<string>O VIGIA usa Bluetooth para ler o adaptador OBD2 escolhido no check-up e durante viagens, inclusive com a tela bloqueada.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Durante a viagem, o VIGIA usa sua localização para medir velocidade e altitude mesmo com a tela bloqueada. As coordenadas não são salvas.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>location</string>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Fotografe seu veículo ou leia a placa no próprio iPhone para preencher o cadastro.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>O VIGIA registra a aceleração do iPhone no modo viagem e quando você ativa o acelerômetro no conta-giros.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>O VIGIA usa o microfone do iPhone para testar o som ou gravar o motor durante a leitura OBD2. O áudio do check-up fica salvo neste iPhone.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

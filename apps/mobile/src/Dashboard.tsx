@@ -1,7 +1,7 @@
 import {
-  Activity, ArrowRight, Bell, Bluetooth, BookOpen, Box, CarFront, ChevronDown,
+  Activity, AudioLines, ArrowRight, Bell, Bluetooth, BookOpen, Box, CarFront, ChevronDown,
   ChevronRight, Clock3, Droplet, Gauge, History as HistoryIcon, LockKeyhole, Pencil,
-  Play, ScanLine, Settings2, Wrench,
+  Play, Route, ScanLine, Settings2, Wrench,
 } from 'lucide-react'
 import { Capacitor } from '@capacitor/core'
 import type { Finding, Maintenance, Session, Vehicle } from './types'
@@ -16,7 +16,7 @@ export function Brand() {
   </div>
 }
 
-export function Welcome({ add }: { add: () => void }) {
+export function Welcome({ add, travel }: { add: () => void; travel: () => void }) {
   return <section className="welcome">
     <div className="intro-art">
       <img alt="Automóvel prateado em uma garagem" src="./vigia.webp"/>
@@ -27,6 +27,7 @@ export function Welcome({ add }: { add: () => void }) {
         <h1>Acompanhe a saúde<br/>do seu carro<span>.</span></h1>
         <p>Faça check-ups guiados, organize as revisões e veja o que mudou entre uma leitura e outra.</p>
         <button className="btn primary" onClick={add}>Adicionar veículo <ArrowRight size={21}/></button>
+        <button className="btn secondary" onClick={travel}><Route size={20}/>Modo viagem</button>
         <small><LockKeyhole size={14}/>Dados salvos {Capacitor.isNativePlatform() ? 'neste iPhone' : 'neste navegador'}</small>
       </div>
     </div>
@@ -34,7 +35,7 @@ export function Welcome({ add }: { add: () => void }) {
 }
 
 export type Page = 'home' | 'garage' | 'new' | 'edit' | 'guide' | 'tutorial' | 'alerts' | 'history'
-  | 'demo' | 'demoAlerts' | 'profile' | 'checkup' | 'report' | 'parts'
+  | 'demo' | 'demoAlerts' | 'profile' | 'checkup' | 'report' | 'parts' | 'rpm' | 'belt' | 'trip'
 
 type Navigation = { vehicle: Vehicle; go: (page: Page) => void }
 
@@ -72,7 +73,10 @@ export function Dashboard({ vehicle, go, sessions, services, alerts, connected, 
         {last && <small>Último check-up em {displayDay(last)}</small>}
       </div>
     </div>
+    <button className="btn primary" style={{background:'#282c32'}} onClick={() => go('trip')}><Route size={22}/>Modo viagem</button>
     <button className="btn primary" onClick={() => go('checkup')}><ScanLine size={22}/>{latest ? 'Novo check-up' : 'Fazer check-up'}</button>
+    <button className="btn secondary" onClick={() => go('rpm')}><Gauge size={22}/>Conta-giros ao vivo</button>
+    <button className="btn secondary" onClick={() => go('belt')}><AudioLines size={22}/>Analisar som da correia</button>
     {vehicle.onboardingStep >= 0 && <button className="row resume" onClick={() => go('guide')}>
       <BookOpen size={21}/> Continuar o guia inicial <ArrowRight size={18}/>
     </button>}
@@ -138,6 +142,6 @@ export function Profile({ vehicle, go }: Navigation) {
       <h2><LockKeyhole size={19}/> Dados locais</h2>
       <p className="muted">Sua garagem fica {Capacitor.isNativePlatform() ? 'neste iPhone' : 'neste navegador'}. Apagar os dados {Capacitor.isNativePlatform() ? 'do aplicativo' : 'do site'} remove o histórico local.</p>
     </div>
-    <p className="muted version">CarScan VIGIA · 0.5.0</p>
+    <p className="muted version">CarScan VIGIA · 0.6.0</p>
   </div>
 }

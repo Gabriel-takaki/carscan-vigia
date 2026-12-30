@@ -12,8 +12,8 @@ export const signals = {
 export type Pid = keyof typeof signals
 export const pids = Object.keys(signals) as Pid[]
 export const setup = ['ATE0', 'ATL0', 'ATH0', 'ATSP0'] as const
-export type Command = Pid | (typeof setup)[number] | 'ATI' | 'ATDPN' | '03'
-const allowed = new Set<Command>(['ATI', ...setup, ...pids, 'ATDPN', '03'])
+export type Command = Pid | (typeof setup)[number] | 'ATI' | 'ATH1' | 'ATDPN' | '03'
+const allowed = new Set<Command>(['ATI', ...setup, ...pids, 'ATH1', 'ATDPN', '03'])
 
 // The only encoder used at the BLE boundary. Never append user input to a command.
 export function encode(command: Command): DataView {
@@ -27,13 +27,21 @@ export function lines(command: Command, reply: string): string[] {
     .filter(line => line && line.replace(/\s/g, '') !== command)
 }
 
+// Keep the CAN responder ID when present. ELM can omit spaces even within a header.
+export function canSource(line: string): string | undefined {
+  const explicit = /^([0-7][\dA-F]{2}|[\dA-F]{8})(?:\s*:\s*|\s+)/.exec(line)
+  if (explicit) return explicit[1]
+  const compact = line.replace(/\s/g, '')
+  if (/^18DA[\dA-F]{4}0[1-7]/.test(compact)) return compact.slice(0,8)
+  if (compact.length % 2 && /^[0-7][\dA-F]{2}0[1-7]/.test(compact)) return compact.slice(0,3)
+}
+
 // Accept headerless ELM replies and complete single CAN frames only.
 // Never search inside a payload for a positive response marker.
 function payload(line: string): number[] | null {
-  const explicitHeader = /^(?:[0-7][\dA-F]{2}|[\dA-F]{8})(?:\s*:\s*|\s+)/
-  let compact = line.replace(explicitHeader, '').replace(/\s/g, '')
-  if (/^18DA[\dA-F]{4}0[1-7]/.test(compact)) compact = compact.slice(8)
-  if (compact.length % 2 && /^[0-7][\dA-F]{2}0[1-7]/.test(compact)) compact = compact.slice(3)
+  const source = canSource(line)
+  const raw = line.replace(/\s/g, '')
+  const compact = source ? raw.slice(source.length).replace(/^:/, '') : raw
   if (!/^(?:[\dA-F]{2})+$/.test(compact)) return null
   const bytes = compact.match(/../g)!.map(pair => Number.parseInt(pair, 16))
   const length = bytes[0]

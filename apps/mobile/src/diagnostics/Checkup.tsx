@@ -17,6 +17,7 @@ interface Props {
   ref?: Ref<{ back: () => void }>
   vehicle: Vehicle
   initialMode: Mode | null
+  simulatorRpm?: () => void
   onComplete: (session: Session) => Promise<void>
   onCancel: () => void
   onConnection: (connected: boolean) => void
@@ -82,7 +83,7 @@ function Running({ update, demo, vehicle, sound }: { update: Progress; demo: boo
   </>
 }
 
-export function Checkup({ ref, vehicle, initialMode, onComplete, onCancel, onConnection }: Props) {
+export function Checkup({ ref, vehicle, initialMode, onComplete, onCancel, onConnection, simulatorRpm }: Props) {
   const [mode, setMode] = useState(initialMode)
   const [scenario, setScenario] = useState<Scenario>('falha')
   const [parked, setParked] = useState(false)
@@ -297,6 +298,12 @@ export function Checkup({ ref, vehicle, initialMode, onComplete, onCancel, onCon
     {backAction}
   </div>
 
+  if (simulatorRpm) return <div className="ck stack">
+    <h1>Bluetooth do Mac</h1>
+    <p>Use o conta-giros para registrar a rotação e a velocidade pelo VIGIA BLE. O check-up completo com áudio usa o iPhone físico.</p>
+    <button className="btn primary" onClick={simulatorRpm}>Abrir conta-giros</button>
+    {backAction}
+  </div>
   return <div className="ck stack">
     <p className="eyebrow">{modeLabel} · {vehicleName}</p>
     {initialMode ? title : <h1>Prepare o veículo</h1>}

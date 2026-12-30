@@ -1,6 +1,7 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import type { EngineClip, Session } from '../types'
+import { loadSounds } from './storage'
 
 interface Microphone {
   authorize(): Promise<{ allowed: boolean }>
@@ -50,6 +51,13 @@ export async function recordingURL(id: string) {
   return Capacitor.convertFileSrc(uri)
 }
 
+export async function recordingBytes(id: string) {
+  const {data}=await Filesystem.readFile(location(id))
+  if(typeof data!=='string')return data.arrayBuffer()
+  const decoded=atob(data)
+  return Uint8Array.from(decoded,c=>c.charCodeAt(0)).buffer
+}
+
 export async function discardAudio(id: string) {
   await Filesystem.deleteFile(location(id)).catch(() => {})
 }
@@ -59,6 +67,7 @@ export async function discardAudio(id: string) {
 export async function removeOrphans(sessions: Session[]) {
   if (!hasMicrophone) return
   const known = new Set(sessions.filter(s => s.mode === 'real' && s.audio).map(s => s.id + '.m4a'))
+  for (const record of await loadSounds()) known.add(record.id+'.m4a')
   const { files } = await Filesystem.readdir({ directory, path: folder })
   for (const file of files) {
     if (file.type === 'file' && validName.test(file.name) && !known.has(file.name)) {

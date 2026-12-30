@@ -6,6 +6,9 @@ import { Brand, Dashboard, Profile, Welcome, type Page } from './Dashboard'
 import { GarageList, VehicleForm } from './Garage'
 import { Onboarding } from './onboarding/Onboarding'
 import { Checkup } from './diagnostics/Checkup'
+import { RpmPanel } from './diagnostics/RpmPanel'
+import { environment } from './diagnostics/rpm'
+import { available as hasTrip, native as trip } from './trip/native'
 import { Alerts, History, Report, getAlerts } from './monitoring'
 import { applyChange, loadGarage, saveChange, type Change, type Garage } from './data/storage'
 import { releasePhoto, storePhoto } from './data/photos'
@@ -13,6 +16,8 @@ import { removeOrphans } from './data/engineAudio'
 import type { Mode, Session, TrackingProps, Vehicle } from './types'
 
 const Acervo = lazy(() => import('../polo-3d/Acervo'))
+const BeltRecorder = lazy(() => import('./diagnostics/BeltRecorder'))
+const TripPanel = lazy(() => import('./trip/TripPanel'))
 const tabs = [
   { id: 'home', title: 'Início', icon: House },
   { id: 'garage', title: 'Garagem', icon: CarFront },
@@ -32,6 +37,7 @@ export default function App() {
   const [editId, setEditId] = useState<string>()
   const [report, setReport] = useState<Session>()
   const [partId, setPartId] = useState<string>()
+  const [isSim, setIsSim] = useState(false)
   const [initialMode, setInitialMode] = useState<Mode | null>(null)
   const [connected, setConnected] = useState(false)
   const saving = useRef(false)
@@ -41,6 +47,14 @@ export default function App() {
 
   useEffect(() => {
     loadGarage().then(async data => {
+      const env = await environment
+      setIsSim(env.simulator)
+      const journey = hasTrip && await trip.state().catch(() => undefined)
+      if (journey && (journey.busy || journey.open)) {
+        setTrail(['home','trip'])
+      } else if (env.simulator && env.openPanel && data.vehicles.length > 0) {
+        setTrail(['home','rpm'])
+      }
       await removeOrphans(data.sessions).catch(() => {})
       setGarage(data)
     }).catch(() => setError('Não foi possível abrir a garagem. Verifique o espaço disponível e tente novamente.'))
@@ -87,7 +101,7 @@ export default function App() {
       setError('Falha ao selecionar o veículo. Tente novamente.')
     }
   }
-  if (!vehicle && page !== 'new') return <Welcome add={() => go('new')}/>
+  if (!vehicle && page !== 'new' && page !== 'trip') return <Welcome add={() => go('new')} travel={() => go('trip')}/>
 
   const editing = page === 'edit' ? garage.vehicles.find(v => v.id === editId) : undefined
   async function saveVehicle(car: Vehicle) {
@@ -152,7 +166,15 @@ export default function App() {
             setInitialMode(null)
             setTrail(start ? ['home', 'checkup'] : ['home'])
           }}/>
+      case 'rpm': return <RpmPanel ref={checkup} vehicle={vehicle} onBack={back}/>
+      case 'trip': return <Suspense fallback={<p role="status">Abrindo viagens…</p>}>
+        <TripPanel ref={checkup} vehicles={garage!.vehicles} onBack={back}/>
+      </Suspense>
+      case 'belt': return <Suspense fallback={<p role="status">Abrindo microfone…</p>}>
+        <BeltRecorder ref={checkup} vehicleId={vehicle.id} onBack={back} sessions={realSessions}/>
+      </Suspense>
       case 'checkup': return <Checkup ref={checkup} vehicle={vehicle} initialMode={initialMode} onCancel={back}
+        simulatorRpm={isSim ? () => go('rpm') : undefined}
         onConnection={setConnected} onComplete={async session => {
           if (session.vehicleId !== vehicle.id) throw Error('Confira o veículo selecionado.')
           await persist({ session })
@@ -182,10 +204,10 @@ export default function App() {
     }
   }
 
-  const focused = ['new','edit','guide','tutorial','checkup','parts'].includes(page)
+  const focused = ['new','edit','guide','tutorial','checkup','parts','rpm','belt','trip'].includes(page)
   const showBack = focused || ['demo','demoAlerts','report','history'].includes(page)
-  const title = page === 'parts' ? 'Polo 2026 · Acervo 3D' : page === 'new' ? 'Minha garagem' : (editing ?? vehicle)?.model
-  return <div className={'app-shell' + (focused ? ' focused' : '')}>
+  const title = page === 'trip' ? 'Modo viagem' : page === 'parts' ? 'Polo 2026 · Acervo 3D' : page === 'new' ? 'Minha garagem' : (editing ?? vehicle)?.model
+  return <div className={'app-shell' + (focused ? ' focused' : '') + (page === 'trip' ? ' trip-shell' : '')}>
     <header className="app-bar">
       {showBack ? <>
         <button aria-label="Voltar" className="icon-btn" onClick={() => checkup.current ? checkup.current.back() : back()}><ArrowLeft size={21}/></button>

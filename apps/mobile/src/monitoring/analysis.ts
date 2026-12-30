@@ -9,7 +9,7 @@ export const signals = {
   stft_pct: { label: 'Ajuste de curto prazo', unit: '%', code: 'STFT' },
   speed_kmh: { label: 'Velocidade', unit: 'km/h', code: 'Velocidade' },
 }
-export type Signal = Exclude<keyof Sample, 'timestamp'>
+export type Signal = keyof typeof signals
 export const signalKeys = Object.keys(signals) as Signal[]
 export const statuses = { interrupted: 'Interrompido', partial: 'Parcial', complete: 'Concluído' }
 

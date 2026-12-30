@@ -26,6 +26,12 @@ export interface Vehicle {
 
 export interface Sample {
   timestamp: string
+  voltageAt?: string
+  bcm?: { at: string; state: 'read' | 'refused' | 'unavailable'; count?: number; message: string }
+  acceleration?: { x: number; y: number; z: number }
+  rpmSource?: string
+  // In a live run a single follow-up PID can arrive after the RPM sample.
+  fuelRead?: { key: 'stft_pct' | 'ltft_pct' | 'coolant_c'; timestamp: string }
   rpm?: number
   coolant_c?: number
   stft_pct?: number

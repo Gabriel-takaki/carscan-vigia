@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Added a real-data trip mode for iPhone with a conventional Corolla Cross profile, separate vehicle histories, native BLE and optional GPS collection, CSV export and local k-nearest-neighbor analysis.
+
+- Added on-device audio screening for sustained and repeated high tones. The accessory belt model separates inspection suggestions from the segment marked by the driver.
+- Added real module voltage history, selectable baseline and an optional read-only Polo BCM fault count. No fault clearing or actuator commands.
+- Added a stationary tachometer with local history, bank 1 fuel trims, coolant temperature and optional iPhone motion measurements. Missing readings remain empty.
+- Added a macOS Bluetooth helper for the debug iOS simulator. A real Polo test captured 136 samples with the vehicle stationary.
+- Fixed interrupted readings when two CAN modules returned slightly different RPM values. The tachometer now tracks one source and checks every speed response.
+
 ## 0.5.0 — 2026-12-29
 
 - Added an offline Polo reference library with 126 original illustrations across 17 systems, searchable by function, system and powertrain.

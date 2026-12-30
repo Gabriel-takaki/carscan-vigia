@@ -1,5 +1,6 @@
 import Capacitor
 import Vision
+import CoreMotion
 
 final class VigiaViewController: CAPBridgeViewController {
     #if DEBUG && VIGIA_DEVICE_TEST
@@ -17,6 +18,46 @@ final class VigiaViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(PlateReader())
         bridge?.registerPluginInstance(EngineAudio())
+        bridge?.registerPluginInstance(VigiaTrip())
+        bridge?.registerPluginInstance(VigiaMotion())
+    }
+}
+
+@objc(VigiaMotion)
+final class VigiaMotion: CAPPlugin, CAPBridgedPlugin {
+    let identifier = "VigiaMotion"
+    let jsName = "VigiaMotion"
+    let pluginMethods: [CAPPluginMethod] = ["environment", "start", "sample", "stop"].map {
+        CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise)
+    }
+    private let manager = CMMotionManager()
+
+    @objc func environment(_ call: CAPPluginCall) {
+        #if targetEnvironment(simulator) && DEBUG
+        let panel = ProcessInfo.processInfo.arguments.contains("--vigia-rpm")
+        call.resolve(["simulator": true, "openPanel": panel])
+        #else
+        call.resolve(["simulator": false, "openPanel": false])
+        #endif
+    }
+
+    @objc func start(_ call: CAPPluginCall) {
+        guard manager.isDeviceMotionAvailable else { call.resolve(["available": false]); return }
+        manager.deviceMotionUpdateInterval = 0.05
+        manager.startDeviceMotionUpdates()
+        call.resolve(["available": true])
+    }
+
+    @objc func sample(_ call: CAPPluginCall) {
+        guard let motion = manager.deviceMotion, manager.isDeviceMotionActive,
+              ProcessInfo.processInfo.systemUptime - motion.timestamp < 0.4 else { call.resolve(); return }
+        let a = motion.userAcceleration
+        call.resolve(["x": a.x * 9.80665, "y": a.y * 9.80665, "z": a.z * 9.80665])
+    }
+
+    @objc func stop(_ call: CAPPluginCall) {
+        manager.stopDeviceMotionUpdates()
+        call.resolve()
     }
 }
 

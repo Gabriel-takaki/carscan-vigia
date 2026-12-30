@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core'
 import type { BleClientInterface, BleService } from '@capacitor-community/bluetooth-le'
 import { captureElm, pause } from './acquisition'
 import type { Acquisition, Conditions } from './acquisition'
-import { encode } from './protocol'
+import { encode, lines } from './protocol'
 import type { Command } from './protocol'
 
 export interface Adapter {
@@ -87,15 +87,13 @@ export function elmChannel(signal: AbortSignal, send: (value: DataView) => Promi
   function receive(value: DataView) {
     if (pending) pending.receive(new TextDecoder().decode(value))
   }
-  function query(command: Command): Promise<string> {
-    const bytes = encode(command)
-    if (signal.aborted) return Promise.reject(new Error('Coleta interrompida.'))
+  function exchange(bytes: DataView, timeoutMs: number, cancellable=true): Promise<string> {
+    if (cancellable && signal.aborted) return Promise.reject(new Error('Coleta interrompida.'))
     if (disconnected) return Promise.reject(new Error('O adaptador perdeu a conexão.'))
     if (pending) return Promise.reject(new Error('A consulta anterior ainda está em andamento.'))
     return new Promise((resolve, reject) => {
       let buffer = ''
-      const timeout = setTimeout(() => fail('O adaptador demorou para responder. Verifique a conexão e a ignição.'),
-        command === '010C' ? 12000 : 4500)
+      const timeout = setTimeout(() => fail('O adaptador demorou para responder. Verifique a conexão e a ignição.'),timeoutMs)
       function clear() {
         pending = undefined
         clearTimeout(timeout)
@@ -122,14 +120,42 @@ export function elmChannel(signal: AbortSignal, send: (value: DataView) => Promi
           }
         },
       }
-      signal.addEventListener('abort', cancel, { once: true })
+      if (cancellable) signal.addEventListener('abort', cancel, { once: true })
       send(bytes).catch(() => fail('Falha ao consultar o adaptador. Confira o Bluetooth e tente novamente.'))
     })
   }
-  return { query, receive, disconnect }
+  function query(command: Command) {
+    return exchange(encode(command), command === '010C' || command === '010D' ? 12000 : 4500)
+  }
+  // A single optional operation, never a user-supplied address, payload or command.
+  async function poloBcm() {
+    const protocol=lines('ATDPN',await query('ATDPN'))
+    if (protocol.length!==1 || !/^A?6$/.test(protocol[0])) return 'PROTOCOL'
+    const rows=lines('010D',await query('010D')).map(row=>row.replace(/\s/g,''))
+    if(!rows.includes('7E803410D00') || !rows.every(r=>/^7E[89]03410D00$/.test(r))) {
+      throw Error('O BCM exige o Polo parado e a velocidade confirmada pelas centrais.')
+    }
+    function fixed(cmd:'ATCRA778'|'ATSH70E'|'190109'|'ATSH7DF'|'ATCRA') {
+      return exchange(new DataView(new TextEncoder().encode(cmd+'\r').buffer),4500,false)
+    }
+    if(signal.aborted) throw Error('Consulta cancelada.')
+    if((await fixed('ATCRA778')).trim()!=='OK') return 'FILTER'
+    try {
+      if(signal.aborted || (await fixed('ATSH70E')).trim()!=='OK') return 'HEADER'
+      return signal.aborted?'':await fixed('190109')
+    } finally {
+      const header=await fixed('ATSH7DF').catch(()=>'')
+      const filter=await fixed('ATCRA').catch(()=>'')
+      if(header.trim()!=='OK' || filter.trim()!=='OK') {
+        throw Error('O leitor não confirmou o retorno ao OBD2. Reinicie o adaptador antes de continuar.')
+      }
+    }
+  }
+  return { query, receive, disconnect, poloBcm }
 }
 
-export function bluetooth(adapter: Adapter, conditions: Conditions): Acquisition {
+type Run = (...args:[...Parameters<typeof captureElm>, () => Promise<string>]) => ReturnType<typeof captureElm>
+export function bluetooth(adapter: Adapter, conditions: Conditions, run: Run = captureElm): Acquisition {
   return async capture => {
     const { BleClient } = await import('@capacitor-community/bluetooth-le')
     const { id } = adapter
@@ -163,7 +189,7 @@ export function bluetooth(adapter: Adapter, conditions: Conditions): Acquisition
       } catch {
         throw new Error('O adaptador não abriu o canal de respostas. Confira a compatibilidade Bluetooth LE.')
       }
-      return await captureElm(capture, conditions, channel.query)
+      return await run(capture, conditions, channel.query, channel.poloBcm)
     } finally {
       onConnection(false)
       if (channel && profile) await BleClient.stopNotifications(id, profile.service, profile.receive).catch(() => {})

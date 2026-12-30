@@ -1,10 +1,11 @@
 {
   "name": "carscan-vigia",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "sim:ble": "sh scripts/obd-mac/start.sh",
     "preview:iphone": "node scripts/preview.mjs",
     "polo:dev": "vite --host 127.0.0.1 --open /polo-3d/",
     "polo:thumbs": "node polo-3d/tools/thumbs.mjs",

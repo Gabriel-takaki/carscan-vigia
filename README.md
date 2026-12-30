@@ -10,11 +10,15 @@ O CarScan acompanha o mesmo carro ao longo do tempo. Ele guarda leituras OBD2 po
 
 ## Comece pelo iPhone
 
+**[Modo viagem no Corolla Cross convencional](apps/mobile/README.md#modo-viagem)** reúne painel ao vivo, gravação local em segundo plano, gráficos, análise de variações e exportação em CSV. Antes de sair, faça o teste de um minuto com a tela bloqueada e o carro estacionado.
+
 1. No Mac, conecte o iPhone e siga o [guia de instalação pelo Xcode](apps/mobile/README.md#instalar-pelo-mac). Para uma prévia no Safari pela rede Wi-Fi privada, rode `npm run preview:iphone` na pasta `apps/mobile` após instalar as dependências e escaneie `preview-iphone.png`.
 2. Cadastre o carro, responda às perguntas opcionais e assista ao guia 3D. Em **Check-up → Demonstração → Falha simulada**, procure **P0171** no relatório. Confira **Ver demonstrações → Avisos**. A simulação fica separada da condição real do veículo.
 3. Na demonstração de P0171, toque em **Ver áreas em 3D**. Gire o motor genérico e selecione admissão, [coletor](docs/screenshots/vigia-motor-3d.png) ou combustível. O destaque ajuda a entender a região, sem apontar uma peça defeituosa.
 4. Em **Check-up → Leitura OBD2**, toque em **Testar microfone por 5 s** para gravar e ouvir uma prévia. Para a coleta com o técnico, siga [Conectar e validar o OBD2](apps/mobile/README.md#conectar-e-validar-o-obd2). Com **Gravar som do motor** marcado, o VIGIA registra o som durante a leitura e guarda tudo no mesmo check-up. Ouça em **Histórico → Com áudio**.
 5. Abra **Perfil → Acervo 3D do Polo** para explorar [126 peças e conjuntos em 17 sistemas](apps/mobile/polo-3d/PECAS.md). O [subprojeto Polo 3D](apps/mobile/polo-3d/) também gera um visualizador para o Mac e arquivos GLB individuais.
+6. Para ver a rotação do carro parado, abra [Conta-giros ao vivo](apps/mobile/README.md#conta-giros-ao-vivo), confirme o estacionamento e selecione o leitor. Ao terminar, toque em **Parar e salvar**. A curva fica em **Registros de rotação**. No [simulador de iPhone](apps/mobile/README.md#usar-o-bluetooth-do-mac-no-simulador), o VIGIA usa o Bluetooth do Mac para ler o OBD2 real.
+7. Abra [Analisar som da correia](apps/mobile/README.md#analisar-o-som-da-correia). Grave 12 segundos pelo microfone do iPhone ou escolha um áudio real de um check-up. O VIGIA mostra o modelo 3D, possíveis causas do chiado e orientações de inspeção. A posição de um dano precisa de verificação visual.
 
 O roteiro das seções 1 a 3 abaixo cobre o painel web, a coleta em CSV e a gravação de áudio externa no Mac. As bases do iPhone, do navegador e da API são independentes.
 
@@ -27,8 +31,10 @@ O roteiro das seções 1 a 3 abaixo cobre o painel web, a coleta em CSV e a grav
 | Seis sinais por sessão | Guardar rotação (RPM), velocidade (km/h), temperatura do líquido de arrefecimento (°C), correções de combustível de curto e longo prazo do banco 1 (STFT e LTFT, %) e tensão informada pela central (V). Cada amostra tem horário. |
 | Quatro leituras adicionais | A API também decodifica carga do motor, pressão absoluta do coletor, temperatura do ar de admissão e posição da borboleta se receber a resposta OBD2 correspondente. Esses quatro sinais ficam fora da série histórica atual. |
 | Coleta OBD2 | O VIGIA para iPhone pode consultar um ELM327 **BLE** compatível em modo de leitura. No Mac, importe um CSV gerado por um app compatível ou use o coletor de leitura direta com ELM327 **Wi-Fi/TCP**. |
+| Conta-giros | Acompanhar rotação, pico e velocidade por até 90 segundos. Ver as correções da mistura (STFT e LTFT) e a temperatura do líquido de arrefecimento. Esses dados não permitem confirmar a qualidade do combustível. O iPhone físico também pode registrar o movimento do aparelho. |
 | Códigos de falha (DTCs) | Decodificar respostas simples e completas do modo 03 e registrar códigos pela API como armazenados, pendentes ou permanentes. O coletor Wi-Fi só consulta os seis sinais da primeira linha. |
-| Som do motor no iPhone | [Gravar e ouvir no próprio check-up](apps/mobile/README.md#gravar-e-ouvir-o-som-do-motor). O arquivo M4A e as leituras ficam no aparelho. Ainda não há análise acústica automática nem coleta de vibração. |
+| Som do motor no iPhone | [Gravar e ouvir no próprio check-up](apps/mobile/README.md#gravar-e-ouvir-o-som-do-motor). O arquivo M4A e as leituras ficam no aparelho. A triagem acústica experimental identifica tons agudos, sem confirmar a causa de um ruído. |
+| Painel elétrico | [Medir a tensão da central e comparar cargas](apps/mobile/README.md#painel-elétrico-e-bcm-do-polo). No Polo 2026 é possível solicitar a contagem de falhas do BCM. A resposta desse módulo ainda precisa de validação no veículo. |
 | Arquivos externos no Mac | A API associa à sessão de CSV a descrição, a duração opcional e a impressão digital SHA-256 de um arquivo externo de áudio ou vibração. O original fica com você. |
 | Veículos e histórico | Cadastrar veículos, separar coletas por data, origem e condição de operação, guardar os dados localmente e consultar o histórico de eventos. Reenviar uma amostra idêntica à mesma sessão preserva uma única leitura. |
 | Painel e alertas | Ver o gráfico de LTFT, as últimas leituras e os achados por sessão. Há regras experimentais para aumento de LTFT, temperatura elevada e DTCs, com orientações específicas para P0171, P0300 e P0301. |
@@ -89,11 +95,13 @@ Se o **iPhone não encontrar o ELM**, confira a alimentação, a permissão de B
 
 ## O que foi validado nesta versão
 
-Passaram 20 testes da API, 35 testes de lógica móvel e 10 testes de interface em WebKit e Chromium. A integração do áudio com o OBD2 foi exercitada com respostas de um ELM327 simulado e uma gravação fictícia, incluindo a reabertura do relatório.
+Passaram 20 testes da API, 52 testes de lógica móvel e 14 testes de interface em WebKit e Chromium com um arquivo de áudio local. Sem arquivo, dois testes opcionais ficam de fora. No navegador, os testes simulam a ponte nativa para verificar áudio, reabertura do relatório e respostas de mais de um módulo CAN. Esses testes ficam separados das medições no veículo.
 
 Em um iPhone 17 Pro, o VIGIA cadastrou dois veículos fictícios, leu uma placa gerada para o teste com o Apple Vision e exibiu os cinco capítulos do tutorial 3D. Ao fechar e reabrir o app, o SQLite preservou a seleção do veículo, as respostas do guia e a manutenção. A foto voltou a aparecer. Foi possível comparar dois check-ups simulados sem levar o aviso P0171 para o histórico real. O [teste no iPhone](apps/mobile/README.md#teste-automático-no-iphone) usou uma base separada e removeu os registros fictícios ao terminar.
 
 Na [coleta física do Polo](docs/validacoes/2026-12-29-polo/), conferimos a sessão real, os valores recebidos e o arquivo de áudio associado no iPhone. Ainda falta verificar a qualidade do som, repetir a leitura em condições comparáveis e testar a câmera com uma placa física.
+
+Em uma coleta separada, o conta-giros no simulador recebeu dados reais do Polo pelo Bluetooth do Mac. Dois módulos responderam com rotações ligeiramente diferentes. O VIGIA acompanhou o módulo `7E8`, que também respondeu às consultas de mistura. A base local guardou 136 amostras em 88,9 segundos entre a primeira e a última, com pico de 3.649 rpm e velocidade sempre em 0 km/h. Houve 46 leituras de STFT, 45 de LTFT e 45 de temperatura. O teste não incluiu áudio nem o acelerômetro do iPhone.
 
 No Mac, um ELM327 simulado entregou os seis sinais ao mesmo coletor usado com Wi-Fi. Um CSV de teste gerou 38 amostras e o relatório preservou o SHA-256 de um arquivo de áudio de teste. No Chrome, foram verificados os três cenários, a exportação JSON e o registro de inspeção. A coleta física no iPhone usou Bluetooth LE. O coletor Wi-Fi ainda precisa de validação no veículo.
 

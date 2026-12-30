@@ -10,7 +10,7 @@ import type { Command } from './protocol'
 const conditions = { regime: 'warm_idle' as const, acOn: false }
 const replies: Record<Command, string> = {
   ATI: 'ATI\rELM327 v1.5\r>',
-  ATE0: 'ATE0\rOK\r>', ATL0: 'OK', ATH0: 'OK', ATSP0: 'OK',
+  ATE0: 'ATE0\rOK\r>', ATL0: 'OK', ATH0: 'OK', ATH1: 'OK', ATSP0: 'OK',
   '010C': '410C0C80', '010D': '410D00', '0105': '410582', '0142': '414236B0',
   '0106': '410680', '0107': '410783', ATDPN: 'A6', '03': '43 01 01 71',
 }

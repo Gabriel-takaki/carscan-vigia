@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core'
-import type { Vehicle, Maintenance, Session } from '../types'
+import type { Vehicle, Maintenance, Session, EngineClip } from '../types'
 
 export interface Garage {
   vehicles: Vehicle[]
@@ -117,4 +117,36 @@ export async function saveChange(change: Change) {
   }))
   const records = await openDatabase()
   await records.put(rows)
+}
+
+// Audio-only captures and inspection notes never enter OBD comparisons.
+export type SoundRecord = { id:string;vehicleId:string;audio:EngineClip }
+export async function saveSound(record:SoundRecord) {
+  const db=await openDatabase()
+  await db.put([{key:'sound:'+record.id,payload:JSON.stringify(record)}])
+}
+export async function loadSounds() {
+  const db=await openDatabase()
+  return (await db.all()).filter(r=>r.key.startsWith('sound:')).map(r=>JSON.parse(r.payload) as SoundRecord)
+    .sort((a,b)=>b.audio.startedMs-a.audio.startedMs)
+}
+export async function loadBeltMark(id:string) {
+  const row=(await (await openDatabase()).all()).find(r=>r.key==='belt:'+id)
+  const mark=row?JSON.parse(row.payload):undefined
+  return typeof mark==='number' && mark>=0 && mark<=100 ? mark : undefined
+}
+export async function saveBeltMark(id:string,mark?:number) {
+  await (await openDatabase()).put([{key:'belt:'+id,payload:JSON.stringify(mark??null)}])
+}
+
+// RPM-only captures never enter the diagnostic comparisons or maintenance rules.
+export async function saveRun(session: Session) {
+  const records = await openDatabase()
+  await records.put([{ key: 'rpm:' + session.id, payload: JSON.stringify(session) }])
+}
+
+export async function loadRuns(vehicleId: string): Promise<Session[]> {
+  const records = await (await openDatabase()).all()
+  return records.filter(r => r.key.startsWith('rpm:')).map(r => JSON.parse(r.payload) as Session)
+    .filter(s => s.vehicleId === vehicleId).sort((a,b) => b.startedAt.localeCompare(a.startedAt))
 }
